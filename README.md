@@ -65,5 +65,5 @@ Adaptación de CRISP-DM: un reporte por actividad, cada uno con sus entregables.
 
 ## Otros
 
-- **[archivo/](archivo/)**: versiones anteriores de los documentos en `.docx` y PDF, con su historial, y otros PDF del proyecto: el *Memorandum of understanding* firmado, *Reto de datos* y *Privacidad y seguridad de los datos*. La versión vigente de cada documento es la de Markdown.
+- **[archivo/](archivo/)**: versiones anteriores en PDF de algunos documentos, con su historial, y otros PDF del proyecto: el *Memorandum of understanding* firmado, *Reto de datos* y *Privacidad y seguridad de los datos*. La versión vigente de cada documento es la de Markdown.
 - **Plan de Valor Ganado:** https://docs.google.com/spreadsheets/d/1ZqNfubbgyAbldh54Ei35J-rivGl8psI5vl03O0GcuvM/edit?gid=847488610#gid=847488610
