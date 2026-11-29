@@ -1,13 +1,62 @@
 # Documentation-VC
 
-Documentación del proyecto organizada por las etapas de la metodología CRISP-DM:
+Documentación del proyecto de estimación del Body Condition Score (BCS) de vacas Holstein del CAETEC a partir de fotografías, organizada por las fases de la metodología CRISP-DM. Cada fase tiene su carpeta y cada documento es un archivo Markdown.
 
-1. **[Business Understanding](BusinessUnderstanding/)**: comprensión del negocio y objetivos del proyecto. Incluye Business Understanding, Memorandum of Understanding, One Page y Privacidad y Seguridad de los datos, en las carpetas `Documentos` y `PDFs`.
-2. **[Data Understanding](Data%20Understanding/)**: comprensión de los datos. Incluye los reportes de recolección inicial, descripción, exploración y calidad de los datos.
-3. **[Data Preparation](DataPreparation/)**: preparación de los datos para el modelado. Incluye las carpetas `DataSet`, `SelectData`, `CleanData`, `ConstructData` y `FormatData`, con documentación de los conjuntos de datos, su selección, limpieza, construcción y formato.
-4. **[Modeling](Modeling/)**: documentación de cada modelo desarrollado, organizada en las carpetas `modelo_sin_cajas`, `modelo_con_cajas`, `con_cajas_ordinal`, `DinoV2+LDL` y `DinoV2+Ridge` (modelo final). Cada una incluye la selección de la técnica de modelado, la descripción del modelo y su evaluación, y en los primeros modelos también el diseño de pruebas.
+## 1. [Business Understanding](Business%20Understanding/)
 
-En la raíz también se encuentran los documentos **Reto_Datos.pdf** y **Privacidad_Seguridad_Vacones.pdf**.
+Qué problema se quiere resolver y por qué: el contexto del CAETEC, los objetivos de negocio y de minería de datos, los criterios de éxito acordados con el socio formador, los recursos, riesgos y el plan del proyecto.
 
-## Plan de Valor Ganado
-Link: https://docs.google.com/spreadsheets/d/1ZqNfubbgyAbldh54Ei35J-rivGl8psI5vl03O0GcuvM/edit?gid=847488610#gid=847488610
+- [Business Understanding](Business%20Understanding/Business%20Understanding.md): documento completo de la fase.
+- [Memorandum of understanding](Business%20Understanding/Memorandum%20of%20understanding.md): acuerdo con el socio formador.
+- [One Page](Business%20Understanding/One%20Page.md): resumen del proyecto en una página.
+
+## 2. [Data Understanding](Data%20Understanding/)
+
+Qué datos hay: cómo se recolectaron las fotografías y las calificaciones de BCS, qué contienen, qué se observa al explorarlos y qué problemas de calidad tienen.
+
+1. [Initial Data Collection Report](Data%20Understanding/Initial%20Data%20Collection%20Report.md)
+2. [Data Description Report](Data%20Understanding/Data%20Description%20Report.md)
+3. [Data Exploration Report](Data%20Understanding/Data%20Exploration.md)
+4. [Data Quality Report](Data%20Understanding/Data%20Quality%20Report.md)
+
+## 3. [Data Preparation](Data%20Preparation/)
+
+Cómo se pasó de los datos crudos al dataset de modelado: qué fotografías se incluyeron o excluyeron, cómo se limpiaron, qué se construyó para cada enfoque (con y sin cajas delimitadoras) y en qué formato se entregó a los modelos. También describe los datasets considerados.
+
+1. [Select Data](Data%20Preparation/doc%20compartida%20entre%20modelos/Select%20Data.md)
+2. [Data Cleaning Report](Data%20Preparation/doc%20compartida%20entre%20modelos/Data%20cleaning%20report.md)
+3. Construct Data: [modelo sin cajas](Data%20Preparation/modelo_sinboxes/Construct%20Data%20-%20Modelo%20sin%20cajas.md) · [modelo con cajas](Data%20Preparation/modelo_conboxes/Construct%20Data%20%E2%80%94%20Modelo%20con%20cajas.md)
+4. Format Data: [modelo sin cajas](Data%20Preparation/modelo_sinboxes/Format%20Data%20%E2%80%94%20Modelo%20sin%20cajas.md) · [modelo con cajas](Data%20Preparation/modelo_conboxes/Format%20Data%20%E2%80%94%20Modelo%20con%20cajas.md)
+5. Dataset Description Report: [fotografías del CAETEC](Data%20Preparation/doc%20compartida%20entre%20modelos/Dataset_nuevas.md) · [dataset de Huang et al.](Data%20Preparation/doc%20compartida%20entre%20modelos/Dataset_chino.md)
+
+## 4. [Modeling](Modeling/)
+
+Los modelos que se construyeron, en el orden en que se desarrollaron. Cada modelo tiene su carpeta con cuatro documentos: por qué se eligió la técnica, cómo se diseñaron las pruebas, cómo se construyó el modelo y cómo se evaluó.
+
+| Modelo | Técnica de modelado | Test Design | Descripción del modelo | Evaluación del modelo |
+|---|---|---|---|---|
+| [Modelo sin cajas](Modeling/modelo_sin_cajas/) | [Abrir](Modeling/modelo_sin_cajas/Select%20Modelling%20Technique%20%E2%80%94%20Modelo%20sin%20cajas.md) | [Abrir](Modeling/modelo_sin_cajas/Generate%20Test%20Design%20%E2%80%94%20Modelo%20sin%20cajas.md) | [Abrir](Modeling/modelo_sin_cajas/Build%20Model%20%E2%80%94%20Modelo%20sin%20cajas.md) | [Abrir](Modeling/modelo_sin_cajas/Assess%20Model%20%E2%80%94%20Modelo%20sin%20cajas.md) |
+| [Modelo con cajas](Modeling/modelo_con_cajas/) | [Abrir](Modeling/modelo_con_cajas/Select%20modelling%20technique.md) | [Abrir](Modeling/modelo_con_cajas/Test%20Design.md) | [Abrir](Modeling/modelo_con_cajas/Model%20Description%20Report.md) | [Abrir](Modeling/modelo_con_cajas/Model%20Assessment.md) |
+| [Modelo con cajas de regresión](Modeling/modelo_mejorquesincajas/) | [Abrir](Modeling/modelo_mejorquesincajas/Select%20modelling%20technique.md) | [Abrir](Modeling/modelo_mejorquesincajas/generate%20test%20design.md) | [Abrir](Modeling/modelo_mejorquesincajas/build%20model.md) | [Abrir](Modeling/modelo_mejorquesincajas/asses%20model.md) |
+| [Modelo ordinal EfficientNet-B0 + CORAL](Modeling/con_cajas_ordinal/) | [Abrir](Modeling/con_cajas_ordinal/01.%20Selecci%C3%B3n%20de%20la%20t%C3%A9cnica%20del%20modelo%20ordinal%20BCS.md) | [Abrir](Modeling/con_cajas_ordinal/Test%20Design%20-%20Modelo%20con%20Cajas%20Ordinal.md) | [Abrir](Modeling/con_cajas_ordinal/02.%20Descripci%C3%B3n%20del%20modelo%20ordinal%20BCS.md) | [Abrir](Modeling/con_cajas_ordinal/03.%20Evaluaci%C3%B3n%20del%20modelo%20ordinal%20y%20revisi%C3%B3n%20de%20par%C3%A1metros.md) |
+| [Candidato DINOv2 + LDL](Modeling/Modelo%E2%80%94%20DINOv2%20%2B%20LDL/) | [Abrir](Modeling/Modelo%E2%80%94%20DINOv2%20%2B%20LDL/01.%20Selecci%C3%B3n%20de%20la%20t%C3%A9cnica%20%E2%80%94%20Modelo%20final%20BCS.md) | [Abrir](Modeling/Modelo%E2%80%94%20DINOv2%20%2B%20LDL/Test%20Design%20-%20Modelo%20DINOv2%20%2B%20LDL.md) | [Abrir](Modeling/Modelo%E2%80%94%20DINOv2%20%2B%20LDL/02.%20Descripci%C3%B3n%20del%20modelo%20final%20BCS.md) | [Abrir](Modeling/Modelo%E2%80%94%20DINOv2%20%2B%20LDL/03.%20Evaluaci%C3%B3n%20del%20modelo%20y%20revisi%C3%B3n%20de%20par%C3%A1metros.md) |
+| [Modelo final DINOv2-S + Ridge](Modeling/Modelo%20Dinov2%20%2B%20Ridge/) | [Abrir](Modeling/Modelo%20Dinov2%20%2B%20Ridge/01.%20Selecci%C3%B3n%20de%20la%20t%C3%A9cnica%20del%20modelo%20final%20BCS.md) | [Abrir](Modeling/Modelo%20Dinov2%20%2B%20Ridge/Test%20Design%20-%20Modelo%20final%20DINOv2-S%20%2B%20Ridge.md) | [Abrir](Modeling/Modelo%20Dinov2%20%2B%20Ridge/02.%20Descripci%C3%B3n%20del%20modelo%20final%20BCS.md) | [Abrir](Modeling/Modelo%20Dinov2%20%2B%20Ridge/03.%20Evaluaci%C3%B3n%20del%20modelo%20final%20y%20revisi%C3%B3n%20de%20par%C3%A1metros.md) |
+
+## 5. [Evaluation](Evaluation/)
+
+Si los resultados cumplen los objetivos de negocio: la comparación de todos los modelos con un mismo protocolo, la revisión de cómo se llevó el proceso y la decisión sobre los siguientes pasos.
+
+1. [Evaluate Results](Evaluation/Evaluate%20Results.md)
+2. [Review Process](Evaluation/Review%20Process.md)
+3. [Determine Next Steps](Evaluation/Determine%20Next%20Steps.md)
+
+## 6. [Deployment](Deployment/)
+
+Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación y lo que se va a entregar.
+
+1. [Deployment Plan](Deployment/Deployment%20Plan.md) (en elaboración)
+
+## Otros
+
+- **[archivo/](archivo/)**: versiones anteriores en PDF de algunos documentos y otros documentos del proyecto: el *Memorandum of understanding* firmado, *Reto_Datos.pdf* y *Privacidad_Seguridad_Vacones.pdf*.
+- **Plan de Valor Ganado:** https://docs.google.com/spreadsheets/d/1ZqNfubbgyAbldh54Ei35J-rivGl8psI5vl03O0GcuvM/edit?gid=847488610#gid=847488610
