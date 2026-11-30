@@ -2,7 +2,8 @@
 
 **INSTITUTO TECNOLÓGICO Y DE ESTUDIOS SUPERIORES DE MONTERREY**
 
-<img src="media/Experience Documentation/media/image1.png" alt="Logo del Tecnológico de Monterrey" width="170">
+<img src="media/Reporte final — Socio Formador/media/image1.png" alt="Logo del Tecnológico de Monterrey" width="170">
+
 
 **ESCUELA DE INGENIERÍA Y CIENCIAS**<br>*Campus Querétaro (QRO)*
 
