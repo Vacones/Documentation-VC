@@ -52,9 +52,10 @@ Si los resultados cumplen los objetivos de negocio: la comparación de todos los
 
 ## 6. [Deployment](Deployment/)
 
-Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación y lo que se va a entregar.
+Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación, lo que se va a entregar y el reporte final del proyecto, en dos versiones según su audiencia.
 
 1. [Deployment Plan](Deployment/Deployment%20Plan.md) (en elaboración)
+2. Reporte final: [para el socio formador](Deployment/Reporte%20final%20%E2%80%94%20Socio%20Formador.md) · [técnico, para los profesores](Deployment/Reporte%20final%20%E2%80%94%20T%C3%A9cnico.md)
 
 ## Otros
 
