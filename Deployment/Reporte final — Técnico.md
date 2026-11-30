@@ -42,10 +42,9 @@
 - **[5. Descripción del proceso](#5-descripción-del-proceso)**
 - **[6. Explicación del modelo final](#6-explicación-del-modelo-final)**
 - **[7. Recursos y costos](#7-recursos-y-costos)**
-- **[8. Desviaciones del plan original](#8-desviaciones-del-plan-original)**
-- **[9. Plan de implementación](#9-plan-de-implementación)**
-- **[10. Lecciones aprendidas](#10-lecciones-aprendidas)**
-- **[11. Recomendaciones de trabajo futuro](#11-recomendaciones-de-trabajo-futuro)**
+- **[8. Plan de implementación](#8-plan-de-implementación)**
+- **[9. Lecciones aprendidas](#9-lecciones-aprendidas)**
+- **[10. Recomendaciones de trabajo futuro](#10-recomendaciones-de-trabajo-futuro)**
 - **[Referencias](#referencias)**
 
 ---
@@ -78,7 +77,7 @@ El proyecto tiene dos audiencias con necesidades distintas. Por eso se identific
 
 | Reporte | Audiencia | Propósito | Contenido |
 |----|----|----|----|
-| *Reporte final — Técnico* (este documento) | Profesores del curso | Mostrar cómo se cumplieron los objetivos de negocio y de minería de datos, con la evidencia y el método | Protocolo de evaluación, métricas completas, validez, explicación del modelo, proceso por fase, desviaciones, implementación y trabajo futuro |
+| *Reporte final — Técnico* (este documento) | Profesores del curso | Mostrar cómo se cumplieron los objetivos de negocio y de minería de datos, con la evidencia y el método | Protocolo de evaluación, métricas completas, validez, explicación del modelo, proceso por fase, recursos, implementación y trabajo futuro |
 | [*Reporte final — Socio Formador*](Reporte%20final%20%E2%80%94%20Socio%20Formador.md) | Socio formador (zootecnista, con nociones de aprendizaje automático) | Decir si se cumplió lo acordado y cómo se usa el sistema | Criterios del MoU, las cuatro cifras principales explicadas en términos del rancho, dónde funciona el modelo, uso de la aplicación y recomendaciones |
 | Documentación CRISP-DM por fase | Profesores y equipo | Registrar cada tarea de la metodología | Los documentos de las carpetas `Business Understanding/` a `Deployment/` |
 | [`README.md`](../README.md) | Cualquier lector del repositorio | Índice de la documentación | Liga a cada documento, ordenados por fase |
@@ -267,7 +266,7 @@ Después del modelo sin cajas, el equipo desarrolló en paralelo las tres línea
 - las acciones 2 a 4 ya se habían probado sin mejora;
 - ampliar el dataset no era viable antes del fin del semestre.
 
-**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 9). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1).
+**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1).
 
 # 6. Explicación del modelo final
 
@@ -277,7 +276,7 @@ El modelo final está descrito en *02. Descripción del modelo final BCS* (`Mode
 2. **Recorte.** La caja de la grupa se recorta con 10 % de margen por lado, respetando la orientación EXIF. Se lleva a 224 × 224 con la normalización de ImageNet.
 3. **Extracción de características.** DINOv2 ViT-S/14 congelado, con los pesos oficiales, convierte el recorte en 768 valores: el token CLS de 384 valores concatenado con el promedio de los parches. Esto se hace para el recorte y su reflejo horizontal, y se promedian los dos vectores.
 4. **Regresión.** Las características se estandarizan con la media y la desviación del entrenamiento, y una regresión ridge con α = 100 da un BCS continuo por foto.
-5. **Predicción por vaca.** Se promedian las fotos de la vaca y se aplica la calibración lineal: BCS = 1.2027 × promedio − 0.6043. El resultado se redondea a 0.25. La configuración aprobada lo acompaña de un rango de ±0.25, que la versión actual de la aplicación todavía no muestra (sección 9). La alerta de vaca delgada se activa si el valor calibrado es de 2.90 o menos.
+5. **Predicción por vaca.** Se promedian las fotos de la vaca y se aplica la calibración lineal: BCS = 1.2027 × promedio − 0.6043. El resultado se redondea a 0.25. La configuración aprobada lo acompaña de un rango de ±0.25, que la versión actual de la aplicación todavía no muestra (sección 8). La alerta de vaca delgada se activa si el valor calibrado es de 2.90 o menos.
 
 **Por qué esta técnica.** Con 66 vacas y 331 fotos, cualquier modelo con muchos parámetros entrenables se sobreajusta. DINOv2 se entrenó sin etiquetas sobre millones de imágenes y se usa congelado, así que no aprende nada de nuestras vacas. Solo la regresión ridge se ajusta, con un único hiperparámetro. α = 100 fue el valor que eligió con más frecuencia la validación cruzada interna de cada pliegue. La calibración corrige en parte la tendencia de ridge a acercar los extremos al centro.
 
@@ -298,24 +297,7 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 
 > **Nota:** las horas de trabajo planeadas y reales por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo (enlazado en el [`README.md`](../README.md)).
 
-# 8. Desviaciones del plan original
-
-| Plan original | Lo que pasó | Motivo | Impacto |
-|----|----|----|----|
-| Tres fuentes de datos: primera visita, imágenes adicionales y dataset de Huang (*Business Understanding*, sección 1) | Solo se usó la segunda visita | La primera visita no tenía la cantidad, la calidad, el encuadre ni el Cow ID necesarios | Dataset más pequeño (66 vacas), pero imagen y BCS del mismo animal y la misma visita |
-| Usar el dataset de Huang | Descartado en Data Preparation; probado en Modeling | Sus calificaciones son ≈ 0.8 puntos más altas y usa otros ángulos de cámara | Agregarlo empeoró el error con cualquier peso |
-| Capturas RGB y de profundidad con LiDAR | Solo RGB | La profundidad no se integró al dataset | Ninguno en las métricas; queda como línea futura |
-| Segunda evaluación humana independiente (*Business Understanding*, sección 1) | No se obtuvo; no está documentado cuántos veterinarios calificaron ni si hubo consenso | Disponibilidad de evaluadores | No se conoce la variación entre evaluadores, que acota el error mínimo alcanzable |
-| Datos de DeLaval como recurso | Recibidos, no usados | Correspondían al problema de colas de ordeño | Las preguntas 1 a 4 quedan fuera del alcance |
-| Plan de trabajo del proyecto | Solo cubría Business Understanding y Data Understanding | Planeación inicial incompleta | Las fases siguientes se planearon sobre la marcha |
-| Primeros modelos como clasificadores de 7 clases | El modelo final es una regresión, como pedía el objetivo de minería de datos | Los clasificadores tenían más error y no respetaban el orden de la escala | Mejor MAE y pendiente |
-| Partición fija 46/10/10 | Validación cruzada por vaca, 5 × 10 | Con 10 vacas una vaca mueve el acierto 10 puntos, y la prueba ya se había consultado | Evaluación más estable, sin conjunto de prueba independiente |
-| Métricas propias de cada modelo | Protocolo común en *Evaluate Results* | Los modelos no se podían comparar | Comparación justa; las cifras de Modeling no se alinean con Evaluation |
-| Reutilizar el detector del modelo con cajas | Se entrenó un nuevo detector YOLO26n | No se conservaron los pesos del anterior | Trabajo adicional; el nuevo detector no agrega error |
-| Prototipo para iOS (MoU, sección 4) | Aplicaciones para iOS y Android | Ampliación del alcance del equipo | Mayor cobertura de dispositivos |
-| Mostrar el BCS con un rango de ±0.25 (condición de aprobación de *Evaluate Results*, sección 4) | La aplicación muestra solo el BCS redondeado | No se implementó en la versión actual de la aplicación | El usuario puede leer el BCS como exacto cuando el error típico es casi un paso; queda como ajuste pendiente |
-
-# 9. Plan de implementación
+# 8. Plan de implementación
 
 **Arquitectura.** El sistema tiene cuatro piezas:
 
@@ -352,7 +334,7 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 - Revisar periódicamente el error por nivel de BCS y la tasa de fotos rechazadas. Un aumento de cualquiera de los dos indica un cambio en las condiciones de captura o en el hato.
 - Reentrenar la regresión ridge cuando haya más vacas calificadas, sobre todo en los extremos. DINOv2 queda congelado, así que solo se recalculan las características y se ajustan la regresión y la calibración. Cada versión nueva se congela con sus huellas SHA-256 y se compara con el mismo protocolo de la sección 4.1 antes de sustituir a la versión 1.0.
 
-# 10. Lecciones aprendidas
+# 9. Lecciones aprendidas
 
 Las lecciones vienen de *Review Process*, secciones 3 y 4, y de *Evaluate Results*, sección 3, "Hallazgos nuevos":
 
@@ -365,7 +347,7 @@ Las lecciones vienen de *Review Process*, secciones 3 y 4, y de *Evaluate Result
 7. **Los datasets públicos no se trasladan al rancho.** Una escala de calificación distinta y otros ángulos de cámara enseñan al modelo una escala que no es la del CAETEC.
 8. **Hay que fijar el protocolo de evaluación desde el inicio** y conservar los pesos, las configuraciones y las predicciones de cada modelo.
 
-# 11. Recomendaciones de trabajo futuro
+# 10. Recomendaciones de trabajo futuro
 
 1. **Prueba independiente.** Capturar y calificar un grupo nuevo de vacas que el modelo nunca haya visto, de preferencia en otra visita, para confirmar el MAE de 0.196 a 0.21 fuera de la validación cruzada.
 2. **Más vacas en los extremos.** Priorizar vacas con BCS de 2.50 o menos y de 3.50 o más, para reducir el error en esos niveles y la tendencia hacia el centro (pendiente de 0.59).
