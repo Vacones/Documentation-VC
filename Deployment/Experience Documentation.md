@@ -2,8 +2,7 @@
 
 **INSTITUTO TECNOLÓGICO Y DE ESTUDIOS SUPERIORES DE MONTERREY**
 
-<img src="media/Reporte final — Socio Formador/media/image1.png" alt="Logo del Tecnológico de Monterrey" width="170">
-
+<img src="media/Experience Documentation/media/image1.png" alt="Logo del Tecnológico de Monterrey" width="170">
 
 **ESCUELA DE INGENIERÍA Y CIENCIAS**<br>*Campus Querétaro (QRO)*
 
@@ -13,7 +12,7 @@
 
 <h1>Experience Documentation</h1>
 
-**Documentación de la experiencia del proyecto BCS**
+*Documentación de la experiencia del proyecto BCS*
 
 **Profesor:** Eduardo Daniel Juárez Pineda
 
