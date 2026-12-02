@@ -146,7 +146,8 @@
 .herd__list button[aria-pressed="true"] b { color: var(--vc-forest); }
 .herd__list b { font-weight: 500; font-size: 15px; }
 .herd__list small { grid-column: 1; color: var(--p-muted); font-size: 13px; }
-.chip { grid-row: 1 / 3; grid-column: 2; border-radius: 99px; padding: 3px 10px; font-size: 13px; font-weight: 500; background: var(--vc-mint); color: var(--vc-forest); white-space: nowrap; }
+.chip { border-radius: 99px; padding: 3px 10px; font-size: 13px; font-weight: 500; background: var(--vc-mint); color: var(--vc-forest); white-space: nowrap; }
+.herd__list .chip { grid-row: 1 / 3; grid-column: 2; }
 .chip[data-tone="low"] { background: var(--vc-danger-bg); color: var(--vc-danger); }
 .chip[data-tone="none"] { background: #f1f3f2; color: var(--p-muted); }
 .ficha { padding: 20px 24px; display: grid; gap: 16px; }
@@ -469,9 +470,73 @@ main > section.contact-sec > .wrap.contact__grid { display: grid; grid-template-
 .vfoot__col a:hover { background-size: 100% 1px; }
 .vfoot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgb(229 247 233 / .14); font-size: 14px; color: rgb(229 247 233 / .7); }
 .vfoot__legal a { color: inherit; }
+.vfoot__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .vfoot__word { margin-top: 40px; text-align: center; line-height: .78; white-space: nowrap; user-select: none; }
 .vfoot__word span { display: inline-block; font: 500 clamp(88px, 22.5vw, 340px)/.78 var(--font-display); letter-spacing: -0.06em; color: #9ef0a8; transform: translateY(14%); }
 @media (max-width: 1023px) { .vfoot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } .vfoot__brand { grid-column: 1 / -1; } }
+
+
+/* ---------- download ---------- */
+main > section.dl-sec { position: relative; height: auto; overflow: hidden; padding: 128px 0; background: var(--vc-forest-dark); color: #e5f7e9; }
+.dl__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(40% 60% at 80% 50%, rgb(158 240 168 / .22), transparent 70%), radial-gradient(30% 40% at 10% 0%, rgb(158 240 168 / .1), transparent 70%); }
+main > section.dl-sec > .wrap.dl__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; height: auto; }
+.dl__label { margin: 0 0 var(--s-5); font: 500 14px/1 var(--font-mono); color: #9ef0a8; }
+.dl-sec h2 { margin: 0; color: #f8fbf9; font: 400 clamp(40px, 4.8vw, 68px)/1 var(--font-display); letter-spacing: -0.04em; max-width: 14ch; }
+.dl__lead { margin: var(--s-5) 0 0; max-width: 46ch; font-size: 19px; line-height: 1.55; color: rgb(229 247 233 / .85); }
+.dl__btn { margin-top: var(--s-7); display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border-radius: 20px; background: #9ef0a8; color: #123317; text-decoration: none; box-shadow: 0 20px 40px -18px rgb(158 240 168 / .55); transition: background-color .25s, box-shadow .25s; }
+.dl__btn:hover { background: #b8f7bf; box-shadow: 0 24px 50px -16px rgb(158 240 168 / .7); }
+.dl__btn:focus-visible { outline: 2px solid #f8fbf9; outline-offset: 3px; }
+.dl__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #123317; color: #9ef0a8; }
+.dl__ico svg { width: 26px; height: 26px; }
+.dl__btn:hover .dl__ico svg { animation: dl-bob .9s ease-in-out infinite; }
+@keyframes dl-bob { 50% { transform: translateY(3px); } }
+.dl__txt { display: grid; line-height: 1.1; }
+.dl__txt small { font-size: 13px; font-weight: 500; opacity: .75; }
+.dl__txt b { font: 500 24px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.dl__meta { margin-left: 10px; padding-left: 16px; border-left: 1px solid rgb(18 51 23 / .2); font: 500 13px/1.3 var(--font-mono); opacity: .8; }
+.dl__steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: 14px; }
+.dl__steps li { display: flex; align-items: center; gap: 14px; font-size: 16px; color: rgb(229 247 233 / .9); }
+.dl__steps span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgb(158 240 168 / .45); color: #9ef0a8; font: 500 13px var(--font-mono); }
+.dl__ios { margin-top: var(--s-7); display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px; background: rgb(248 251 249 / .06); border: 1px solid rgb(248 251 249 / .12); max-width: 600px; }
+.dl__ios-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgb(248 251 249 / .08); color: #e5f7e9; }
+.dl__ios-ico svg { width: 22px; height: 22px; }
+.dl__ios b { display: block; color: #f8fbf9; font-weight: 500; }
+.dl__ios p { margin: 2px 0 0; font-size: 14px; color: rgb(229 247 233 / .72); }
+.dl__ios-link { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid rgb(158 240 168 / .5); color: #9ef0a8; font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .25s; }
+.dl__ios-link:hover { background: rgb(158 240 168 / .12); }
+.dl__ios-link .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.dl__qr-wrap { display: grid; place-items: center; perspective: 1200px; }
+.dl__qr { position: relative; overflow: hidden; width: min(100%, 340px); padding: 28px; border-radius: 28px; background: #f8fbf9; color: var(--p-ink); text-align: center; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6), 0 0 0 1px rgb(158 240 168 / .3); transform: rotateY(-10deg) rotateX(6deg); }
+.dl__qr-code { position: relative; aspect-ratio: 1; border-radius: 16px; padding: 14px; background: #fff; border: 1px solid var(--vc-line); }
+.dl__qr-code > img { width: 100%; height: 100%; display: block; }
+.dl__qr-logo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 6px #fff; }
+.dl__qr-logo img { width: 40px; height: auto; }
+.dl__qr p { margin: 18px 0 0; font-size: 15px; color: var(--p-muted); }
+.dl__qr p b { display: block; color: var(--p-ink); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.dl__qr-scan { position: absolute; left: 28px; right: 28px; top: 28px; height: 2px; background: #2fbf4a; box-shadow: 0 0 14px 3px rgb(47 191 74 / .55); opacity: 0; }
+@media (max-width: 1023px) { main > section.dl-sec > .wrap.dl__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; } .dl__qr { transform: none; } }
+@media (max-width: 639px) {
+  main > section.dl-sec { padding: 88px 0; }
+  .dl__qr-wrap { display: none; }
+  .dl__btn { display: flex; width: 100%; }
+  .dl__btn { gap: 12px; padding-right: 16px; }
+  .dl__txt small { white-space: nowrap; }
+  .dl__meta { margin-left: auto; padding-left: 12px; font-size: 12px; white-space: nowrap; }
+  .dl__ios { flex-wrap: wrap; }
+  .dl__ios-link { margin-left: 0; width: 100%; justify-content: center; }
+}
+
+/* ---------- phones: sections as tall as what they hold ---------- */
+@media (max-width: 639px) {
+  main > section:not(.hero):not(.reveal-sec):not(.contact-sec):not(.dl-sec) { height: auto !important; min-height: 0 !important; padding-top: 88px; padding-bottom: 72px; }
+  main > section:is(.g2, .g2m) > .wrap { display: flex !important; flex-direction: column; gap: 40px; height: auto; }
+  main > section.statement-sec { min-height: 0 !important; padding: 104px 0 96px; }
+  main > section.reveal-sec { padding-bottom: 48px; }
+  #demo .device { max-height: none; }
+  #resultados .figs { margin-top: var(--s-6); }
+  #como .pipe { height: 520px; }
+  #hato .app { flex: none; height: 640px; margin-top: var(--s-6); }
+}
 
 /* motion layer: the hero waits for its entrance (released by the script, or after 1.6 s) */
 html.vm-wait :is(.hero3d__copy > *, .hero3d__stage) { visibility: hidden; }
@@ -518,36 +583,33 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
   .pipe__out { opacity: 1; }
 }
 
+.res__note a { color: #9ef0a8; white-space: nowrap; }
+.dl__legal { margin: var(--s-5) 0 0; font-size: 14px; color: rgb(229 247 233 / .7); }
+.dl__legal a, .cform__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .res__note { margin: var(--s-7) 0 0; font-size: 15px; color: rgb(248 251 249 / .7); max-width: 62ch; }
 
-/* team */
-.team { --fig-h: clamp(200px, 33svh, 320px); }
-.team--2 { --fig-h: clamp(220px, 48svh, 440px); }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .team--3 > .person-card { grid-column: span 4; }
-  .team--2 > .person-card { grid-column: span 6; }
-  .team { --fig-h: 240px; } .team--2 { --fig-h: 420px; }
-  .person-card h3 { font-size: 18px; }
-}
+/* team: five equal portraits */
+main > section.team-sec { height: auto; padding: var(--padt) 0 var(--s-9); }
+.team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
 .person-card { display: grid; gap: var(--s-2); align-content: start; }
-.person-card figure { margin: 0 0 var(--s-2); height: var(--fig-h); border-radius: var(--r-lg); overflow: hidden; background: #eef2ef; }
-.person-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.person-card figure { margin: 0 0 var(--s-2); aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; background: #eef2ef; }
+.person-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .person-card:hover img { transform: scale(1.03); }
-.person-card h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
-.person-card p { margin: 0; color: var(--p-muted); font-size: 16px; line-height: 1.4; }
+.person-card h3 { margin: 0; font: 500 19px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.person-card p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.4; }
 .person-card .links { display: grid; }
-.person-card .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; overflow-wrap: anywhere; }
+.person-card .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; overflow-wrap: anywhere; }
 #equipo .section-head p { max-width: 62ch; }
+@media (max-width: 1023px) {
+  .team { display: flex; flex-wrap: wrap; justify-content: center; }
+  .team > .person-card { width: calc((100% - 2 * var(--s-5)) / 3); }
+}
 @media (max-width: 639px) {
   #demo .start-7 { min-width: 0; }
   .device { width: 100%; max-width: 300px; }
-  .team { --fig-h: 150px; } .team--2 { --fig-h: 300px; }
-  #equipo .section-head p { display: none; }
-  .team--2 { margin-top: var(--s-6); }
-  .team > .person-card { grid-column: span 6; }
-  .team--3 > .person-card:last-child { grid-column: 1 / -1; }
-  .person-card h3 { font-size: 17px; }
-  .person-card .links { display: grid; }
+  .team { gap: var(--s-6) var(--s-3); }
+  .team > .person-card { width: calc((100% - var(--s-3)) / 2); }
+  .person-card h3 { font-size: 16px; }
   .person-card .links a { font-size: 13px; min-height: 40px; }
 }
 </style>
@@ -589,6 +651,7 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
       </div>
       <div class="nav__item"><a class="nav__link" href="#resultados">Resultados</a></div>
       <div class="nav__item"><a class="nav__link" href="#hato">App</a></div>
+      <div class="nav__item"><a class="nav__link" href="#descargar">Descargar</a></div>
       <div class="nav__item"><a class="nav__link" href="#equipo">Equipo</a></div>
     </nav>
     <div class="nav__actions">
@@ -613,7 +676,7 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
         <p class="hero__lead">Le tomas tres fotos por detrás a una vaca Holstein y Vacones te da su condición corporal en la escala de 1 a 5 que usan los veterinarios. En casi 9 de cada 10 vacas, el resultado quedó a un cuarto de punto o menos de lo que calificó el veterinario.</p>
         <div class="btn-row">
           <a class="btn btn--primary" data-magnetic href="#contacto">Contactar al equipo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#demo">Probar la demo</a>
+          <a class="btn btn--secondary" href="#descargar">Descargar para Android</a>
         </div>
         <dl class="hero3d__facts">
           <div><dt>3 fotos</dt><dd>por vaca, tomadas desde atrás</dd></div>
@@ -819,7 +882,7 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
         <div><p class="t-stat">86&nbsp;%</p><p>quedaron a un cuarto de punto o menos, el paso más chico de la escala.</p></div>
         <div><p class="t-stat">77&nbsp;%</p><p>de las vacas delgadas activaron la alerta de vaca flaca.</p></div>
       </div>
-      <p class="res__note">Comparamos cada resultado con la calificación que el equipo veterinario de Green Frontier le dio a esa misma vaca.</p>
+      <p class="res__note">Comparamos cada resultado con la calificación que el equipo veterinario de Green Frontier le dio a esa misma vaca. <a href="metodologia.html">Ver cómo lo medimos</a></p>
     </div>
   </section>
 
@@ -872,6 +935,40 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
     </div>
   </section>
 
+  <section class="dl-sec" id="descargar" aria-labelledby="dl-h">
+    <div class="dl__glow" aria-hidden="true"></div>
+    <div class="wrap dl__grid">
+      <div class="dl__copy">
+        <p class="dl__label">Descarga</p>
+        <h2 id="dl-h">Prueba Vacones en tu Android</h2>
+        <p class="dl__lead">Descarga la versión de prueba, instálala y toma tus primeras tres fotos. Funciona en Android 7.0 o más reciente y necesita internet.</p>
+        <a class="dl__btn" href="downloads/vacones-android-v1.0.apk" download data-magnetic>
+          <span class="dl__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="dl__txt"><small>Descargar para</small><b>Android</b></span>
+          <span class="dl__meta">APK · 24 MB · v1.0</span>
+        </a>
+        <ol class="dl__steps">
+          <li><span>1</span>Descarga el archivo desde tu teléfono.</li>
+          <li><span>2</span>Ábrelo y, si Android lo pide, permite instalar apps de este origen.</li>
+          <li><span>3</span>Entra o crea tu cuenta y registra tu primera vaca.</li>
+        </ol>
+        <p class="dl__legal">Al crear tu cuenta aceptas el <a href="privacidad.html">aviso de privacidad</a>.</p>
+        <div class="dl__ios">
+          <span class="dl__ios-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <div><b>¿Tienes iPhone?</b><p>La versión para iOS está en desarrollo. Escríbenos y te avisamos cuando esté lista.</p></div>
+          <a class="dl__ios-link" href="#contacto">Contactar al equipo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="dl__qr-wrap">
+        <div class="dl__qr">
+          <div class="dl__qr-code"><img src="assets/img/qr-apk.svg" alt="Código QR para descargar la app de Vacones para Android" width="296" height="296"><span class="dl__qr-logo"><img src="assets/img/logo.png" alt="" width="40" height="37"></span></div>
+          <p><b>Escanéalo con tu Android</b>y la descarga empieza en tu teléfono.</p>
+          <i class="dl__qr-scan" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -891,42 +988,38 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
     </div>
   </section>
 
-  <section class="section g2" id="equipo" aria-labelledby="team-h">
+  <section class="section team-sec" id="equipo" aria-labelledby="team-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
+      <div class="section-head">
           <h2 id="team-h">El equipo de Vacones. <span class="muted">Estudiantes del Tec de Monterrey, campus Querétaro.</span></h2>
           <p>Creamos Vacones en el curso de inteligencia artificial avanzada para la ciencia de datos, con el apoyo de Green Frontier. Los cinco integrantes firmamos el proyecto por igual.</p>
         </div>
-        <div class="grid team team--3">
-        <article class="person-card span-4">
+      <div class="team">
+        <article class="person-card">
           <figure><img src="assets/img/team-aron.webp" alt="Aron Cortez Villafuerte" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
           <h3>Aron Cortez Villafuerte</h3>
           <p>Equipo autor</p>
           <div class="links"><a class="link" href="mailto:aroncov222@gmail.com">aroncov222@gmail.com</a><a class="link" href="https://www.linkedin.com/in/aron-cortez-villafuerte-b4534a3b2/">LinkedIn</a></div>
         </article>
-        <article class="person-card span-4">
+        <article class="person-card">
           <figure><img src="assets/img/team-eduardo.webp" alt="José Eduardo Pérez Abundiz" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
           <h3>José Eduardo Pérez Abundiz</h3>
           <p>Equipo autor</p>
           <div class="links"><a class="link" href="mailto:perezabundize@gmail.com">perezabundize@gmail.com</a><a class="link" href="https://www.linkedin.com/in/jos%C3%A9-eduardo-p%C3%A9rez-abundiz-0468962a8/">LinkedIn</a></div>
         </article>
-        <article class="person-card span-4">
+        <article class="person-card">
           <figure><img src="assets/img/team-jacob.webp" alt="Jacob Espejel Guiza" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
           <h3>Jacob Espejel Guiza</h3>
           <p>Equipo autor</p>
           <div class="links"><a class="link" href="mailto:espejelguizajacob@gmail.com">espejelguizajacob@gmail.com</a><a class="link" href="https://www.linkedin.com/in/jacob-espejel-guiza-888246364/">LinkedIn</a></div>
         </article>
-        </div>
-      </div>
-      <div class="grid team team--2">
-        <article class="person-card span-6">
+        <article class="person-card">
           <figure><img src="assets/img/team-sebas.webp" alt="Sebastián Osorio Arteaga" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
           <h3>Sebastián Osorio Arteaga</h3>
           <p>Equipo autor</p>
           <div class="links"><a class="link" href="mailto:sebastin.oso03@gmail.com">sebastin.oso03@gmail.com</a><a class="link" href="https://www.linkedin.com/in/sebastian-osorio-arteaga">LinkedIn</a></div>
         </article>
-        <article class="person-card span-6">
+        <article class="person-card">
           <figure><img src="assets/img/team-ximena.webp" alt="Ximena Pérez Escalante" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
           <h3>Ximena Pérez Escalante</h3>
           <p>Equipo autor</p>
@@ -962,7 +1055,7 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
         <div class="cfield"><input id="cf-org" name="organizacion" type="text" autocomplete="organization" placeholder=" "><label for="cf-org">Rancho u organización (opcional)</label></div>
         <div class="cfield"><textarea id="cf-msg" name="mensaje" rows="4" placeholder=" " required aria-describedby="cf-msg-err"></textarea><label for="cf-msg">Mensaje</label><p class="cfield__err" id="cf-msg-err">Cuéntanos en una o dos líneas qué necesitas.</p></div>
         <button class="cform__send" type="submit" data-magnetic><span>Enviar mensaje</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-        <p class="cform__note">Al enviar se abre tu correo con el mensaje listo para el equipo.</p>
+        <p class="cform__note">Al enviar se abre tu correo con el mensaje listo para el equipo. Usamos tus datos solo para responderte; consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
         <div class="cform__done" id="cform-done" role="status" hidden>
           <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
           <div><b>Tu mensaje está listo</b><p>Se abrió tu correo con todo escrito. Solo presiona enviar y te respondemos pronto.</p><button type="button" class="link" id="cform-again">Escribir otro mensaje</button></div>
@@ -979,11 +1072,11 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
       <p>BCS de vacas Holstein a partir de tres fotos.</p>
     </div>
     <div class="vfoot__col"><h3>Producto</h3><ul><li><a href="#bcs">Qué mide</a></li><li><a href="#demo">Demo</a></li><li><a href="#como">Cómo funciona</a></li></ul></div>
-    <div class="vfoot__col"><h3>Resultados</h3><ul><li><a href="#resultados">Cifras</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
-    <div class="vfoot__col"><h3>App</h3><ul><li><a href="#hato">Fichas</a></li><li><a href="https://github.com/Vacones/Android">Código Android</a></li></ul></div>
+    <div class="vfoot__col"><h3>Resultados</h3><ul><li><a href="#resultados">Cifras</a></li><li><a href="metodologia.html">Cómo lo medimos</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
+    <div class="vfoot__col"><h3>App</h3><ul><li><a href="#hato">Fichas</a></li><li><a href="#descargar">Descargar APK</a></li><li><a href="https://github.com/Vacones/Android">Código Android</a></li></ul></div>
     <div class="vfoot__col"><h3>Equipo</h3><ul><li><a href="#equipo">Integrantes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="https://github.com/Vacones/Documentation-VC">Documentación</a></li></ul></div>
   </div>
-  <div class="wrap vfoot__legal"><span>&copy; 2026 Vacones · Tec de Monterrey y Green Frontier</span><a href="credits.html">Fotografías vía Wikimedia Commons</a></div>
+  <div class="wrap vfoot__legal"><span>&copy; 2026 Vacones · Tec de Monterrey y Green Frontier</span><span class="vfoot__links"><a href="privacidad.html">Aviso de privacidad</a><a href="metodologia.html">Cómo medimos los resultados</a><a href="credits.html">Fotografías vía Wikimedia Commons</a></span></div>
   <div class="vfoot__word" aria-hidden="true"><span>Vacones</span></div>
 </footer>
 
@@ -1171,6 +1264,6 @@ html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/vacones-motion.js?v=5"></script>
+<script src="assets/js/vacones-motion.js?v=6"></script>
 </body>
 </html>

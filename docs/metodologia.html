@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo medimos los resultados · Vacones</title>
+<meta name="description" content="Con qué datos probamos Vacones, cómo medimos qué tan cerca queda del veterinario y dónde todavía falla.">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#f8fbf9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/legal.css?v=1">
+</head>
+<body>
+<header class="lbar">
+  <div class="wrap">
+    <a class="lbar__logo" href="index.html"><img src="assets/img/logo.png" alt="" width="38" height="35">Vacones</a>
+    <a class="lbar__back" href="index.html"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H3M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Volver a Vacones</span></a>
+  </div>
+  <i class="lbar__progress" aria-hidden="true"></i>
+</header>
+
+<main>
+  <div class="lhero">
+    <div class="wrap">
+      <p class="lhero__label">Resultados</p>
+      <h1>Cómo medimos los resultados</h1>
+      <p class="lhero__lead">En la página principal resumimos qué tan cerca queda Vacones de un veterinario. Aquí está el detalle: con qué vacas lo probamos, cómo lo medimos y en qué casos todavía falla.</p>
+      <div class="lstats">
+        <div class="lstat reveal"><b>66</b><span>vacas Holstein calificadas por veterinarios</span></div>
+        <div class="lstat reveal"><b>335</b><span>fotos traseras usadas para entrenar y probar</span></div>
+        <div class="lstat reveal"><b>0.20</b><span>puntos de error promedio por vaca, en la escala de 1 a 5</span></div>
+        <div class="lstat reveal"><b>6</b><span>enfoques de modelo probados antes de elegir el final</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap lbody">
+    <nav class="ltoc" aria-label="Contenido">
+      <p>Contenido</p>
+      <ol>
+        <li><a href="#datos">Los datos</a></li>
+        <li><a href="#modelo">Cómo calcula el BCS</a></li>
+        <li><a href="#prueba">Cómo lo probamos</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#flacas">Vacas delgadas</a></li>
+        <li><a href="#falla">Dónde falla</a></li>
+        <li><a href="#limites">Limitaciones</a></li>
+        <li><a href="#mas">Documentación completa</a></li>
+      </ol>
+    </nav>
+
+    <article class="ldoc">
+      <section id="datos" class="reveal">
+        <h2><span class="num">01</span>Los datos</h2>
+        <p>Tomamos fotos traseras de las vacas Holstein del hato de Green Frontier con un iPhone, en una visita el 14 de octubre. El equipo veterinario calificó en persona el BCS de cada vaca, y esa calificación es la referencia contra la que comparamos todo.</p>
+        <p>De 403 fotos quedaron 335, de 66 vacas. Quitamos las copias exactas, las fotos de vacas sin calificación, las fotos registradas para dos vacas distintas y una vaca que tenía dos calificaciones que no coincidían. Todas las exclusiones quedaron documentadas y las fotos originales se conservan.</p>
+        <p>Casi todas las vacas estaban entre 2.50 y 3.50, y la mitad del hato estaba en 3.00 o menos. Solo una vaca tenía 2.25 y ninguna estaba por debajo de 2.25 ni por encima de 3.75. Eso define el rango en el que podemos decir que Vacones funciona.</p>
+      </section>
+
+      <section id="modelo" class="reveal">
+        <h2><span class="num">02</span>Cómo calcula el BCS</h2>
+        <ol class="lflow">
+          <li><div><b>Encuentra la grupa.</b>Un detector de objetos (YOLO), entrenado con fotos que el equipo marcó a mano siguiendo el criterio de un agrónomo, localiza la grupa y la recorta. Si no la encuentra con suficiente seguridad, rechaza la foto y pide otra.</div></li>
+          <li><div><b>Describe su forma.</b>DINOv2, un modelo de visión de Meta entrenado con millones de imágenes, convierte el recorte en 768 números que describen su forma y textura. Lo usamos tal cual, sin volver a entrenarlo con nuestras vacas.</div></li>
+          <li><div><b>Estima el BCS de cada foto.</b>Una regresión ridge, ajustada con las calificaciones veterinarias, convierte esos 768 números en un BCS.</div></li>
+          <li><div><b>Promedia y ajusta.</b>El BCS de la vaca es el promedio de sus fotos. Después una calibración corrige la tendencia del modelo a acercar los valores al centro de la escala, y el resultado se redondea a pasos de 0.25.</div></li>
+        </ol>
+        <p>Elegimos el enfoque más sencillo a propósito. Probamos seis, incluidas redes neuronales ajustadas con nuestras fotos y salidas de clasificación, de regresión y ordinales. Con 66 vacas, los modelos más complejos aprendían de memoria las vacas de entrenamiento y fallaban con vacas nuevas.</p>
+      </section>
+
+      <section id="prueba" class="reveal">
+        <h2><span class="num">03</span>Cómo lo probamos</h2>
+        <p>Nunca evaluamos a una vaca con un modelo que la hubiera visto antes. Para lograrlo usamos validación cruzada por vaca:</p>
+        <ul>
+          <li>dividimos las 66 vacas en cinco grupos;</li>
+          <li>calificamos cada grupo con un modelo entrenado solo con los otros cuatro;</li>
+          <li>repetimos todo diez veces con mezclas distintas de vacas.</li>
+        </ul>
+        <p>Todas las cifras son por vaca, no por foto, porque en el rancho se califica al animal.</p>
+      </section>
+
+      <section id="resultados" class="reveal">
+        <h2><span class="num">04</span>Resultados</h2>
+        <p>Comparamos Vacones con una referencia muy simple: decir 3.00 para todas las vacas, sin mirar la foto. Como casi todo el hato está cerca de 3.00, esa respuesta fija ya acierta bastante, y sirve para comprobar que el modelo de verdad aprende algo de la imagen.</p>
+        <div class="ltable-wrap">
+          <table class="ltable">
+            <thead><tr><th scope="col">Medida, por vaca</th><th scope="col" class="num">Vacones</th><th scope="col" class="num">Decir siempre 3.00</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Error promedio, en puntos de BCS</th><td class="num hi">0.20</td><td class="num">0.32</td></tr>
+              <tr><th scope="row">Vacas a medio punto o menos del veterinario</th><td class="num hi">98&nbsp;%</td><td class="num">89&nbsp;%</td></tr>
+              <tr><th scope="row">Vacas a un cuarto de punto o menos</th><td class="num hi">86&nbsp;%</td><td class="num">59&nbsp;%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Vacones reduce el error promedio un 38&nbsp;% frente a la respuesta fija. La diferencia no es casualidad: con un 95&nbsp;% de confianza, el error promedio del modelo está entre 0.17 y 0.24, todo por debajo de 0.32.</p>
+        <p>Vaca por vaca: 26 recibieron exactamente el mismo BCS que dio el veterinario, 32 quedaron a un paso de la escala (0.25) y 8 a dos pasos (0.50). Ninguna quedó más lejos.</p>
+        <div class="note"><p>Con el socio formador acordamos dos metas: al menos 75&nbsp;% de las vacas a medio punto o menos y al menos 50&nbsp;% a un cuarto de punto o menos. Vacones las supera, pero la respuesta fija de 3.00 también las cumple. Por eso juzgamos el modelo por cuánto mejora frente a esa respuesta, no solo por las metas.</p></div>
+      </section>
+
+      <section id="flacas" class="reveal">
+        <h2><span class="num">05</span>Vacas delgadas</h2>
+        <p>Para el manejo del hato, lo más útil es encontrar a tiempo a las vacas que pierden condición. Vacones marca una posible vaca flaca cuando su BCS estimado, antes de redondear, es de 2.90 o menos.</p>
+        <p>De las 66 vacas, 26 tenían un BCS de 2.75 o menos según el veterinario:</p>
+        <ul>
+          <li>la alerta marcó al <strong>77&nbsp;%</strong> de esas vacas delgadas;</li>
+          <li>de las vacas que marcó, el <strong>81&nbsp;%</strong> sí estaba delgada;</li>
+          <li>el modelo ordena a las vacas delgadas antes que a las demás con un AUC de <strong>0.92</strong>, donde 1 es una separación perfecta y 0.5 equivale al azar.</li>
+        </ul>
+      </section>
+
+      <section id="falla" class="reveal">
+        <h2><span class="num">06</span>Dónde falla</h2>
+        <p>Vacones es más preciso donde está la mayoría del hato y menos en los extremos, porque ahí tuvimos pocas vacas para aprender:</p>
+        <div class="ltable-wrap">
+          <table class="ltable">
+            <thead><tr><th scope="col">BCS del veterinario</th><th scope="col">Qué pasa</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2.75 a 3.25</th><td>El error promedio está entre 0.13 y 0.16 puntos.</td></tr>
+              <tr><th scope="row">3.50</th><td>El error sube a 0.38. El modelo tiende a decir 3.00 o 3.25.</td></tr>
+              <tr><th scope="row">2.25 y menos, 3.75 y más</th><td>Casi no hubo vacas, o ninguna. No sabemos cómo se comporta ahí.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>En la práctica, distingue bien a una vaca delgada de una en buena condición, pero distingue con menos precisión una vaca de 3.50 de una de 3.75. No conviene usarlo en vacas que a simple vista estén muy delgadas o muy gordas.</p>
+      </section>
+
+      <section id="limites" class="reveal">
+        <h2><span class="num">07</span>Limitaciones</h2>
+        <ul>
+          <li><strong>Un solo hato y una sola raza.</strong> Todas las vacas son Holstein del mismo lugar. Con otras razas, otros ranchos u otras condiciones de luz, el error puede ser distinto.</li>
+          <li><strong>Condiciones de captura.</strong> Los resultados suponen fotos traseras, con la grupa completa, buena luz, sin movimiento y una sola vaca en primer plano.</li>
+          <li><strong>Prueba con vacas nuevas.</strong> Probamos la app con 8 vacas que no se usaron para entrenar, calificadas por un agrónomo. En varias coincidió exactamente, pero no registramos las cifras, así que es una comprobación inicial y no una medición del error.</li>
+          <li><strong>Disponibilidad.</strong> El cálculo corre en una cuenta académica de la nube, así que puede haber momentos en que el servicio no responda.</li>
+          <li><strong>No sustituye al veterinario.</strong> Vacones es una herramienta de apoyo para seguir la condición del hato. El diagnóstico lo sigue dando el veterinario.</li>
+        </ul>
+      </section>
+
+      <section id="mas" class="reveal">
+        <h2><span class="num">08</span>Documentación completa</h2>
+        <p>Todo el proceso, organizado con la metodología CRISP-DM, está en el repositorio de documentación del proyecto: cómo preparamos los datos, los seis modelos que probamos y la evaluación completa.</p>
+        <ul>
+          <li><a href="https://github.com/Vacones/Documentation-VC">Documentación del proyecto en GitHub</a></li>
+          <li><a href="https://github.com/Vacones/Modelos_BCS">Código de los modelos</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="lfoot">
+  <div class="wrap">
+    <span>&copy; 2026 Vacones · Tec de Monterrey y Green Frontier</span>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="privacidad.html">Aviso de privacidad</a><a href="index.html#contacto">Contacto</a></nav>
+  </div>
+</footer>
+<script src="assets/js/legal.js?v=1"></script>
+</body>
+</html>

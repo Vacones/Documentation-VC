@@ -264,6 +264,29 @@
       gsap.from('.contact__faces img', { x: -20, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.contact__team', start: 'top 90%', once: true } });
     }
 
+    /* the download: the copy steps in, the QR card rises and is scanned again and again */
+    const dl = document.querySelector('.dl-sec');
+    if (dl) {
+      gsap.from(dl.querySelectorAll('.dl__label, .dl__lead, .dl__btn, .dl__steps li, .dl__ios'), { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease, scrollTrigger: { trigger: dl, start: 'top 70%', once: true } });
+      const card = dl.querySelector('.dl__qr');
+      if (card && !phone) {
+        gsap.from(card, { y: 90, rotateY: -35, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: dl, start: 'top 70%', once: true } });
+        const line = card.querySelector('.dl__qr-scan');
+        const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.4, paused: true })
+          .set(line, { top: 28, autoAlpha: 0 })
+          .to(line, { autoAlpha: 1, duration: 0.2 })
+          .to(line, { top: () => card.querySelector('.dl__qr-code').offsetHeight + 28, duration: 1.6, ease: 'power1.inOut' }, '<')
+          .to(line, { autoAlpha: 0, duration: 0.2 });
+        ScrollTrigger.create({ trigger: dl, start: 'top bottom', end: 'bottom top', onToggle: (self) => self.isActive ? loop.play() : loop.pause() });
+        if (desk) {
+          const ry = gsap.quickTo(card, 'rotateY', { duration: 0.9, ease: 'power3' }), rx = gsap.quickTo(card, 'rotateX', { duration: 0.9, ease: 'power3' });
+          const mv = (e) => { const r = dl.getBoundingClientRect(); ry(-10 + ((e.clientX - r.left) / r.width - 0.5) * 24); rx(6 - ((e.clientY - r.top) / r.height - 0.5) * 14); };
+          dl.addEventListener('pointermove', mv);
+          ctx.add(() => () => dl.removeEventListener('pointermove', mv));
+        }
+      }
+    }
+
     /* the footer's name rises letter by letter as the page ends */
     const word = document.querySelector('.vfoot__word span');
     if (word) {
