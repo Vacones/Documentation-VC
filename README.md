@@ -54,7 +54,7 @@ Si los resultados cumplen los objetivos de negocio: la comparación de todos los
 
 Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación, lo que se va a entregar, cómo se desplegó, cómo se va a monitorear y mantener, el reporte final del proyecto, en dos versiones según su audiencia, y lo que el equipo aprendió de la experiencia.
 
-1. [Deployment Plan](Deployment/Deployment%20Plan.md) (en elaboración)
+1. [Deployment Plan](Deployment/Deployment%20Plan.md)
 2. [Deployment documentation](Deployment/Deployment%20documentation.md)
 3. [Monitoring and maintenance plan](Deployment/Monitoring%20and%20maintenance%20plan.md)
 4. Reporte final: [para el socio formador](Deployment/Reporte%20final%20%E2%80%94%20Socio%20Formador.md) · [técnico, para los profesores](Deployment/Reporte%20final%20%E2%80%94%20T%C3%A9cnico.md)

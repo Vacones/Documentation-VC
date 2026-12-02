@@ -266,7 +266,7 @@ Después del modelo sin cajas, el equipo desarrolló en paralelo las tres línea
 - las acciones 2 a 4 ya se habían probado sin mejora;
 - ampliar el dataset no era viable antes del fin del semestre.
 
-**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1).
+**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1). El sábado 28 de noviembre de 2026 el equipo visitó el CAETEC y usó la aplicación con vacas del hato; la aplicación funcionó como se esperaba. Una de las vacas fotografiadas estaba en el dataset del proyecto. La Dra. Guadalupe López Rendón, del CAETEC, comentó que esa vaca se había enfermado y había bajado de condición corporal, aunque no conocía su BCS exacto. La aplicación le dio un BCS menor que el que tenía registrado en el dataset. Es un solo caso y sin una calificación de referencia, así que no mide el error del modelo, pero el cambio va en la misma dirección que lo que observó la Dra. López Rendón.
 
 # 6. Explicación del modelo final
 
@@ -293,7 +293,7 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 | Datos | Dos visitas al CAETEC; 403 fotos de la segunda visita y la hoja de calificaciones; dataset de Huang et al. (probado y descartado); CSVs de DeLaval (recibidos, no usados). |
 | Hardware | iPhones para la captura; computadoras del equipo; inferencia en CPU. |
 | Software y cómputo | Python, Google Colab y Kaggle, PyTorch, TensorFlow/Keras, timm, scikit-learn, Ultralytics y Roboflow para el modelado; Kotlin y Swift para las aplicaciones; Node.js, Express, PostgreSQL y FastAPI para el backend y el servicio de inferencia. |
-| Nube | Railway (backend) y Amazon Web Services (AWS Lambda para la inferencia y S3 para pesos y fotos), con capas gratuitas, sin gasto en dinero. |
+| Nube | Railway, en su capa gratuita (backend, PostgreSQL y bucket compatible con S3 para pesos y fotos), y el microservicio de inferencia en AWS Lambda, con su imagen en Amazon ECR, dentro de AWS Academy Learner Lab, sin gasto en dinero. |
 
 > **Nota:** las horas de trabajo planeadas y reales por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo (enlazado en el [`README.md`](../README.md)).
 
@@ -309,7 +309,7 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
    - las fotos rechazadas con su motivo.
 
    Si ninguna foto sirve, el BCS es nulo. El servicio no identifica vacas ni escribe en la base de datos.
-4. **Almacenamiento** en un bucket privado de S3. Ahí están los pesos del modelo, que el servicio descarga y verifica con SHA-256 al arrancar, y las fotos de cada análisis. La llamada entre el backend y el servicio lleva un token secreto que no se guarda en el código ni en la aplicación.
+4. **Almacenamiento** en un bucket privado de Railway, compatible con S3. Ahí están los pesos del modelo, que el servicio descarga y verifica con SHA-256 al arrancar, y las fotos de cada análisis. La llamada entre el backend y el servicio lleva un token secreto que no se guarda en el código ni en la aplicación.
 
 **Cómo se aplican las condiciones de aprobación** (*Evaluate Results*, sección 4):
 
@@ -327,6 +327,8 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 | Modelo de estimación del BCS versión 1.0 (detector YOLO26n, DINOv2-S congelado, regresión ridge con α = 100 y calibración lineal) | Modelo | Socio formador y personal del CAETEC |
 | Aplicaciones para iOS y Android, backend y servicio de inferencia | Software | Personal del CAETEC |
 | Documentación CRISP-DM, dataset organizado y código en `Vacones/Modelos_BCS` | Conocimiento | Socio formador, profesores y futuros equipos |
+
+**Entrega de las aplicaciones.** Por acuerdo con el socio formador, las aplicaciones no se publican en App Store ni en Play Store. Si el proyecto continúa, el equipo las instala desde sus computadoras, con Xcode para iOS y con Android Studio para Android, y el APK de Android queda disponible en una página web. La infraestructura se queda como está mientras el proyecto sea una prueba de concepto; si se decide escalar, se migrará fuera de Railway, por ejemplo a AWS, o a una cuenta del socio formador (*Deployment Plan*, secciones 3 y 7).
 
 **Monitoreo y mantenimiento propuestos.**
 

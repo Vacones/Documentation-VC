@@ -215,7 +215,7 @@ Después del modelo sin cajas, el equipo desarrolló en paralelo las tres línea
 - las acciones 2 a 4 ya se habían probado sin mejora;
 - ampliar el dataset no era viable antes del fin del semestre.
 
-**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1).
+**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1). El 28 de noviembre también se probó la aplicación en el CAETEC (sección 8).
 
 # 7. Recursos utilizados
 
@@ -227,7 +227,7 @@ La tabla compara los recursos del *Inventario de recursos* de *Business Understa
 | Datos | 196 imágenes de la primera visita, BCS asignado por expertos, CSVs de DeLaval y un dataset externo | Fotos de la segunda visita con su BCS veterinario (335 fotos de 66 vacas tras la depuración). Los CSVs de DeLaval y el dataset externo no se usaron |
 | Hardware | iPhones con sensor LiDAR, 5 computadoras y sensores del CAETEC | iPhones (solo imágenes RGB) y las computadoras del equipo; el modelo corre en CPU |
 | Software | Python, Colab, Kaggle, PyTorch, TensorFlow/Keras, timm, scikit-learn, Ultralytics, Roboflow y Swift | Los mismos, más Kotlin para la aplicación de Android |
-| Infraestructura en la nube | No contemplada | Railway y Amazon Web Services (AWS Lambda y S3) con capas gratuitas, sin costo |
+| Infraestructura en la nube | No contemplada | Railway, en su capa gratuita, y AWS Lambda en AWS Academy Learner Lab, sin costo |
 
 > **Nota:** las horas de trabajo por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo.
 
@@ -241,6 +241,8 @@ El modelo final ya está integrado en la aplicación, disponible para **Android 
 4. La aplicación muestra el **BCS redondeado a 0.25** y, si corresponde, la **alerta de vaca delgada**. Si una foto no sirve porque no se encuentra la grupa, la aplicación avisa que se rechazó y pide tomarla de nuevo.
 5. El resultado queda guardado en el **historial de la vaca**, con la fecha, para seguir su condición a lo largo de la lactancia.
 
+Como acordamos con usted, la aplicación no se publica en App Store ni en Play Store. Si el proyecto continúa, nosotros la instalamos en sus dispositivos desde nuestras computadoras, con Xcode para iPhone y con Android Studio para Android. Además, el archivo de instalación para Android (APK) quedará disponible en una página web. Mientras el proyecto sea una prueba de concepto, el sistema se queda en los servicios gratuitos que usa hoy; si se decide escalar, lo migraremos a otra infraestructura o a una cuenta suya (*Deployment Plan*, secciones 3 y 7).
+
 Al aprobar el modelo fijamos cuatro condiciones de uso, para que la estimación sea tan confiable como en nuestras pruebas (*Evaluate Results*, sección 4). La aplicación ya cumple tres:
 
 - **Pide varias fotos de la misma vaca**, porque el error se midió promediando fotos y una sola foto tiene más variación.
@@ -251,6 +253,8 @@ Al aprobar el modelo fijamos cuatro condiciones de uso, para que la estimación 
 Las fotos deben tomarse en las condiciones que definimos al inicio (*Business Understanding*, sección 6): vista trasera, región pélvica completa y sin obstáculos, buena luz, sin movimiento y con una sola vaca en primer plano.
 
 Ya hicimos una primera prueba con la aplicación en 8 vacas que no se usaron para entrenar ni evaluar el modelo y que calificó el agrónomo. En varias de ellas la aplicación dio exactamente el mismo BCS. No registramos las cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1).
+
+El sábado 28 de noviembre de 2026 visitamos el CAETEC y usamos la aplicación con vacas del hato. La aplicación funcionó como esperábamos. Una de las vacas fotografiadas estaba en nuestro dataset. La Dra. Guadalupe López Rendón, del CAETEC, nos comentó que esa vaca se había enfermado y había bajado de condición corporal, aunque no conocía su BCS exacto. La aplicación le dio un BCS menor que el que tenía registrado en el dataset. Es un solo caso y sin una calificación de referencia, así que no mide el error del modelo, pero el cambio va en la misma dirección que lo que observó la Dra. López Rendón.
 
 # 9. Recomendaciones y trabajo futuro
 
