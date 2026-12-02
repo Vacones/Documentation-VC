@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vacones: condición corporal de vacas lecheras con tres fotos</title>
+<meta name="description" content="App que estima el BCS de vacas Holstein a partir de tres fotos traseras, avisa de las vacas flacas y guarda el historial de cada arete.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vacones: condición corporal de vacas lecheras con tres fotos">
+<meta property="og:description" content="Tres fotos traseras, un BCS de 1 a 5 y el historial de cada vaca por su arete.">
+<meta property="og:image" content="https://vacones.github.io/Documentation-VC/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#f8fbf9">
+<link rel="canonical" href="https://vacones.github.io/Documentation-VC/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f8fbf9; --p-surface: #e5f7e9; --p-ink: #26332b; --p-muted: #5e6b62;
+  --p-accent: #285c2b; --p-accent-ink: #f8fbf9; --p-action: #285c2b; --p-action-ink: #f8fbf9;
+  --p-inv-bg: #26332b; --p-inv-surface: #323f37; --p-inv-ink: #f8fbf9; --p-inv-muted: #a8afab;
+  --p-inv-accent: #f8fbf9; --p-inv-accent-ink: #26332b; --p-inv-action: #f8fbf9; --p-inv-action-ink: #26332b;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('vm-wait')</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<style>
+/* the app's own colours, as the Android app paints them (ui/theme/Color.kt) */
+:root { --vc-forest: #285c2b; --vc-forest-dark: #173e22; --vc-mint: #e5f7e9; --vc-line: #dde6df; --vc-danger: #ba1a1a; --vc-danger-bg: #fef2f2; --vc-warn: #92400e; --vc-warn-bg: #fffbeb; }
+.nav__logo img { width: 40px; height: 37px; }
+.footer .nav__logo img { width: 52px; height: 48px; }
+
+/* hero collage: pieces in % of the collage, text in container units */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 22px 48px -22px rgb(0 0 0 / .4); }
+.pc-card { background: #fff; color: var(--p-ink); padding: 3.4cqw 3.6cqw; display: grid; gap: 1.4cqw; font: 400 max(13px, 2cqw)/1.3 var(--font-text); }
+.pc-card .lbl { color: var(--p-muted); font-size: max(13px, 1.8cqw); }
+.pc-card .big { white-space: nowrap; font: 500 min(10cqw, 34px)/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); }
+.pc-card .big small { font-size: 3.4cqw; color: var(--p-muted); letter-spacing: 0; }
+.pc-card .chip { justify-self: start; border-radius: 99px; padding: .5cqw 1.8cqw; background: var(--vc-mint); color: var(--vc-forest); font-weight: 500; font-size: max(13px, 1.8cqw); }
+.pc-card .chip.is-low { background: var(--vc-danger-bg); color: var(--vc-danger); }
+.pc-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6cqw; }
+.pc-scale i { height: 1.4cqw; border-radius: 99px; background: var(--vc-line); }
+.pc-scale i.on { background: var(--vc-forest); }
+.pc-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+.pc-strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1cqw; }
+.pc-box { position: absolute; border: 2px solid #9ef0a8; border-radius: 1cqw; box-shadow: 0 0 0 9999px rgb(10 20 12 / .35); }
+.pc-box span { position: absolute; left: -2px; top: -4.6cqw; background: #9ef0a8; color: #123317; font: 500 max(13px, 1.8cqw)/1 var(--font-text); padding: 1cqw 1.4cqw; border-radius: .8cqw .8cqw .8cqw 0; }
+.pc-trend svg { width: 100%; height: auto; display: block; }
+
+/* the BCS scale: a rear view drawn from the protocol, driven by the slider */
+#bcs .frame { background: #fff; border: 1px solid var(--vc-line); }
+#bcs .scale-panel { width: 100%; padding: var(--s-7); display: grid; gap: var(--s-5); align-content: start; }
+#bcs .span-5 > * + * { margin-top: var(--s-5); }
+.scale-read { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.scale-read output { font: 500 clamp(32px, 3vw, 44px)/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); font-variant-numeric: tabular-nums; }
+.scale-state { border-radius: 99px; padding: 4px 12px; font-weight: 500; font-size: 14px; background: var(--vc-mint); color: var(--vc-forest); }
+.scale-state[data-tone="low"] { background: var(--vc-danger-bg); color: var(--vc-danger); }
+.scale-state[data-tone="high"] { background: var(--vc-warn-bg); color: var(--vc-warn); }
+.rump { width: 100%; height: auto; display: block; background: var(--p-bg); border-radius: var(--r-md); }
+.rump .body { fill: #fff; stroke: var(--p-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.rump .bone { fill: none; stroke: var(--p-ink); stroke-width: 2; stroke-linecap: round; }
+.rump .lig { fill: none; stroke: var(--vc-forest); stroke-width: 2; stroke-dasharray: 5 5; }
+.rump .tail { fill: #fff; stroke: var(--p-ink); stroke-width: 2; }
+.rump .thurl { fill: none; stroke: var(--p-ink); stroke-width: 1.5; opacity: .45; }
+.rump text { font: 500 13px var(--font-text); fill: var(--p-muted); }
+.scale-desc { margin: 0; min-height: 3em; font-size: 18px; line-height: 1.5; }
+.scale-range { width: 100%; accent-color: var(--vc-forest); height: 44px; margin: 0; }
+.scale-ticks { display: flex; justify-content: space-between; font: 500 13px var(--font-mono); color: var(--p-muted); margin-top: -8px; }
+
+/* the live demo: a phone running the analysis */
+#demo .steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-2); counter-reset: st; }
+#demo .steps li { counter-increment: st; padding: var(--s-3) 0; color: var(--p-ink); }
+#demo .steps li::before { color: var(--p-muted); margin-bottom: var(--s-2); }
+#demo .steps li::before { content: counter(st); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid currentColor; font: 500 13px var(--font-mono); }
+#demo .steps li b { display: block; color: inherit; font-weight: 500; font-size: 18px; }
+#demo .steps li.is-on::before { background: var(--vc-forest); border-color: var(--vc-forest); color: #fff; }
+#demo .steps li.is-done::before { content: "✓"; }
+.device { position: relative; justify-self: center; width: min(100%, 340px); aspect-ratio: 9 / 18.5; max-height: 100%; background: #101512; border-radius: 44px; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .5); }
+.device__screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--p-bg); display: grid; grid-template-rows: auto 1fr; font: 400 14px/1.35 var(--font-text); color: var(--p-ink); }
+.device__bar { display: flex; align-items: center; gap: 8px; padding: 18px 18px 10px; font-weight: 500; font-size: 15px; }
+.device__bar img { width: 26px; height: 24px; }
+.device__bar span { margin-left: auto; font-size: 13px; color: var(--p-muted); font-weight: 400; }
+.scr { display: none; padding: 0 14px 14px; gap: 10px; align-content: start; min-height: 0; }
+.scr.is-on { display: grid; animation: scr-in .35s cubic-bezier(.22,1,.36,1); }
+@keyframes scr-in { from { opacity: 0; transform: translateY(6px); } }
+.cam { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; background: #222; }
+.cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam__guide { position: absolute; inset: 9% 12% 34% 10%; border: 2px dashed rgb(255 255 255 / .9); border-radius: 14px; }
+.cam__hint { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgb(16 21 18 / .72); color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.cam__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.cam__flash.go { animation: flash .35s ease-out; }
+@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.cam__box { position: absolute; left: 6%; top: 4%; width: 86%; height: 48%; border: 2px solid #9ef0a8; border-radius: 10px; opacity: 0; transform: scale(1.12); transition: opacity .5s, transform .7s cubic-bezier(.22,1,.36,1); }
+.cam__box.on { opacity: 1; transform: none; }
+.cam__box span { position: absolute; left: -2px; top: -26px; background: #9ef0a8; color: #123317; font-size: 13px; font-weight: 500; padding: 3px 8px; border-radius: 6px 6px 6px 0; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.thumbs span { aspect-ratio: 1; border-radius: 10px; border: 1.5px dashed var(--vc-line); display: grid; place-items: center; color: var(--p-muted); font-size: 13px; overflow: hidden; }
+.thumbs span img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs span.has { border: 0; }
+.dbtn { min-height: 44px; border: 0; border-radius: 12px; background: var(--vc-forest); color: #fff; font: 500 15px var(--font-text); cursor: pointer; padding: 0 16px; }
+.dbtn:disabled { background: var(--vc-line); color: var(--p-muted); cursor: default; }
+.dbtn--ghost { background: transparent; color: var(--vc-forest); border: 1px solid var(--vc-line); }
+.prog { height: 6px; border-radius: 99px; background: var(--vc-line); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: var(--vc-forest); transition: width .5s; }
+.res { background: #fff; border: 1px solid var(--vc-line); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+.res .lbl { color: var(--p-muted); font-size: 13px; }
+.res .val { font: 500 54px/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); }
+.res .val small { font-size: 16px; color: var(--p-muted); letter-spacing: 0; }
+.res .range { font-size: 13px; }
+.res .bar { position: relative; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #ef4444 0 30%, #f59e0b 30% 45%, #10b981 45% 75%, #f59e0b 75%); }
+.res .bar i { position: absolute; top: -5px; width: 4px; height: 18px; border-radius: 2px; background: var(--p-ink); left: calc((3.25 - 1) / 4 * 100%); }
+.res .scale-lbls { display: flex; justify-content: space-between; font-size: 13px; color: var(--p-muted); }
+.saved { color: var(--vc-forest); font-weight: 500; font-size: 14px; display: none; }
+.saved.on { display: block; }
+
+/* the herd: list beside the open cow, in one app window */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.herd__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--u-line); font-weight: 500; }
+.herd__head span { color: var(--p-muted); font-weight: 400; font-size: 13px; }
+.herd__list { list-style: none; margin: 0; padding: 0; }
+.herd__list button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--u-line); padding: 12px 20px; min-height: 60px; font: inherit; color: inherit; cursor: pointer; }
+.herd__list button:hover { background: var(--p-bg); }
+.herd__list button[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--vc-forest); }
+.herd__list button[aria-pressed="true"] b { color: var(--vc-forest); }
+.herd__list b { font-weight: 500; font-size: 15px; }
+.herd__list small { grid-column: 1; color: var(--p-muted); font-size: 13px; }
+.chip { grid-row: 1 / 3; grid-column: 2; border-radius: 99px; padding: 3px 10px; font-size: 13px; font-weight: 500; background: var(--vc-mint); color: var(--vc-forest); white-space: nowrap; }
+.chip[data-tone="low"] { background: var(--vc-danger-bg); color: var(--vc-danger); }
+.chip[data-tone="none"] { background: #f1f3f2; color: var(--p-muted); }
+.ficha { padding: 20px 24px; display: grid; gap: 16px; }
+.ficha__top { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; }
+.ficha__top h3 { margin: 0; font: 500 22px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.ficha__top p { margin: 0; color: var(--p-muted); font-size: 14px; }
+.ficha__bcs { grid-row: 1 / 3; grid-column: 2; text-align: right; }
+.ficha__bcs b { display: block; font: 500 32px/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); font-variant-numeric: tabular-nums; }
+.ficha__bcs small { color: var(--p-muted); font-size: 13px; }
+.ficha__alert { display: none; background: var(--vc-danger-bg); color: #93000a; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.ficha__alert.on { display: block; }
+.ficha__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ficha__facts div { background: var(--p-bg); border-radius: 12px; padding: 10px 12px; }
+.ficha__facts dt { color: var(--p-muted); font-size: 13px; }
+.ficha__facts dd { margin: 2px 0 0; font-weight: 500; font-size: 14px; }
+.trend { background: #fff; border: 1px solid var(--u-line); border-radius: 12px; padding: 12px 14px 6px; }
+.trend p { margin: 0 0 6px; font-size: 13px; color: var(--p-muted); }
+.trend svg { width: 100%; height: 150px; display: block; overflow: visible; }
+.trend .grid-l { stroke: var(--u-line); stroke-width: 1; }
+.trend .band { fill: var(--vc-mint); }
+.trend .ln { fill: none; stroke: var(--vc-forest); stroke-width: 2.5; stroke-linejoin: round; transition: d .5s; }
+.trend circle { fill: #fff; stroke: var(--vc-forest); stroke-width: 2; }
+.trend text { font: 400 12px var(--font-text); fill: var(--p-muted); }
+.hist { list-style: none; margin: 0; padding: 0; }
+.hist li { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--u-line); font-size: 14px; }
+.hist li span { color: var(--p-muted); }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .ficha__facts { grid-template-columns: 1fr 1fr; }
+  .ficha__facts div:last-child { display: none; }
+}
+
+/* results */
+#resultados .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+#resultados .figs > div { border-top: 1px solid rgb(38 51 43 / .2); padding-top: var(--s-5); }
+#resultados .t-stat { margin: 0 0 var(--s-3); font-variant-numeric: tabular-nums; }
+#resultados .figs p:last-child { margin: 0; font-size: 16px; line-height: 1.5; }
+.baseline { margin-top: var(--s-8); display: grid; gap: var(--s-5); }
+.bl-row { display: grid; gap: var(--s-2); font-size: 16px; }
+.bl-row .track { height: 14px; border-radius: 99px; background: rgb(38 51 43 / .08); overflow: hidden; }
+.bl-row .track i { display: block; height: 100%; border-radius: 99px; background: rgb(38 51 43 / .35); }
+.bl-row.is-model .track i { background: var(--vc-forest); }
+.bl-row b { font-weight: 500; font-variant-numeric: tabular-nums; margin-right: 6px; }
+@media (max-width: 1023px) { #resultados .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #resultados .figs { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+
+/* how it works */
+#como .flow { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; }
+#como .flow li { padding: var(--s-3) 0; }
+#como .flow b { display: block; font-weight: 500; font-size: 18px; margin-bottom: 4px; }
+#como .flow p { margin: 0; }
+#como .panel { height: 560px; background: #fff; border-radius: var(--r-lg); }
+@media (max-width: 1023px) { #como .panel { height: 420px; } }
+
+.close__word { line-height: 1; }
+.hero--triptych .hero__cta .btn { height: var(--btn-h, 44px); font-size: var(--t-body, 16px); padding-inline: var(--s-5); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  :is(#bcs, #demo, #como) .grid > .span-5 { grid-column: 1 / span 6; }
+  :is(#bcs, #demo, #como) .grid > .start-7 { grid-column: 7 / span 6; }
+  #bcs .scale-panel { padding: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .nav__actions > .nav__link { display: none; }
+  /* two phone screens: the words on the first, the visual on the second (.g2m rows are the wrap's children) */
+  :is(#bcs, #demo) > .wrap > .grid { display: contents; }
+  #faq .span-5 > :not(h2) { display: none; }
+  #como .panel { height: 820px; }
+  .pc-card .big { font-size: min(9cqw, 24px); }
+}
+@media (max-width: 400px) { .nav__actions > .btn { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #bcs .grid > .span-5, #bcs .grid > .start-7 { grid-column: 1 / -1; }
+  #bcs .span-5 > p:not(.t-lead) { display: none; }
+  #bcs .rump { max-width: 440px; margin-inline: auto; }
+}
+
+
+
+/* hero scan */
+.scan { overflow: hidden; }
+.scan__line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #9ef0a8; box-shadow: 0 0 18px 4px rgb(158 240 168 / .7); opacity: 0; }
+.scan__box { position: absolute; left: 22%; top: 6%; width: 60%; height: 46%; border: 2px solid #9ef0a8; border-radius: 10px; opacity: 0; }
+.scan__box em { position: absolute; left: 8px; top: 8px; font: 500 13px/1 var(--font-text); font-style: normal; color: #123317; background: #9ef0a8; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+/* nav: a floating pill once the page scrolls */
+header.nav { transition: background-color .4s, border-color .4s; }
+header.nav .nav__bar { transition: width .5s cubic-bezier(.22,1,.36,1), margin .5s cubic-bezier(.22,1,.36,1), padding .5s, background-color .4s, box-shadow .4s, border-radius .5s, height .5s; }
+@media (min-width: 1024px) {
+  header.nav.is-pill { background: transparent; border-color: transparent; box-shadow: none; }
+  header.nav.is-pill .nav__bar { width: min(100% - 48px, 1040px); margin-top: 12px; height: 56px; padding-inline: 12px 8px; border-radius: 999px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgb(38 51 43 / .06), 0 18px 40px -18px rgb(23 62 34 / .35); }
+  header.nav.is-pill .nav__actions .btn { height: 40px; }
+}
+
+/* the problem statement */
+.statement-sec { background: var(--vc-forest-dark); color: #e5f7e9; min-height: 100svh; display: grid; align-items: center; padding: calc(var(--nav) + 48px) 0 72px; }
+.statement__label { margin: 0 0 var(--s-6); font: 500 14px/1 var(--font-mono); color: #9ef0a8; }
+.statement__text { margin: 0; max-width: 24ch; font: 400 clamp(36px, 5.8vw, 92px)/1.04 var(--font-display); letter-spacing: -0.035em; color: #f8fbf9; }
+.statement__text em { font-style: normal; color: #9ef0a8; }
+.statement__text .w { display: inline-block; }
+
+/* the herd as the app sees it */
+.reveal-sec { position: relative; height: 100svh; overflow: hidden; background: var(--p-bg); }
+.reveal__head { position: relative; z-index: 2; padding-top: calc(var(--nav) + 40px); }
+.reveal__head h2 { margin: 0 0 var(--s-3); }
+.reveal__head .t-lead { margin: 0; max-width: 62ch; }
+.reveal__frame { position: absolute; inset: 0; z-index: 1; overflow: hidden; clip-path: inset(36% 6% 5% 6% round 28px); background: #101512; }
+.reveal__media { position: absolute; left: 50%; top: 56px; translate: -50% 0; aspect-ratio: 4 / 3; width: max(100%, calc((100svh - 56px) * 4 / 3)); transform-origin: 50% 0; }
+.reveal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reveal__scan { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #9ef0a8; box-shadow: 0 0 28px 6px rgb(158 240 168 / .7); opacity: 0; }
+.reveal__box { position: absolute; border: 3px solid #9ef0a8; border-radius: 14px; box-shadow: 0 0 0 1px rgb(16 21 18 / .25), inset 0 0 40px rgb(158 240 168 / .15); }
+.reveal__box em { position: absolute; left: 10px; top: 10px; font: 500 15px/1 var(--font-text); font-style: normal; color: #123317; background: #9ef0a8; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+.reveal__chip { position: absolute; left: 50%; bottom: 40px; translate: -50% 0; margin: 0; display: flex; align-items: center; gap: 10px; background: rgb(16 21 18 / .78); color: #e5f7e9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(158 240 168 / .35); border-radius: 999px; padding: 12px 20px; font: 500 15px/1 var(--font-text); white-space: nowrap; }
+.reveal__chip span { width: 9px; height: 9px; border-radius: 50%; background: #9ef0a8; box-shadow: 0 0 12px #9ef0a8; }
+@media (max-width: 639px) { .reveal__media { width: 100%; top: 50%; translate: -50% -50%; transform-origin: 50% 50%; } .reveal__frame { clip-path: inset(42% 16px 24px 16px round 20px); } .reveal__chip { font-size: 13px; padding: 10px 14px; bottom: 36px; white-space: normal; width: max-content; max-width: calc(100% - 64px); } .reveal__box em { font-size: 12px; } }
+
+/* results on the dark ground */
+#resultados .figs > div { border-top-color: rgb(248 251 249 / .18); }
+#resultados .t-stat { font-size: clamp(48px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.04em; color: #f8fbf9; }
+#resultados .figs p:last-child { color: rgb(248 251 249 / .82); }
+#resultados .bl-row .track { background: rgb(248 251 249 / .12); }
+#resultados .bl-row .track i { background: rgb(248 251 249 / .45); }
+#resultados .bl-row.is-model .track i { background: #9ef0a8; }
+.odo { display: inline-flex; align-items: flex-start; overflow: hidden; height: 1em; line-height: 1; vertical-align: top; }
+.odo__col span { flex: none; }
+.odo__col { display: inline-flex; flex-direction: column; }
+.odo__col span { height: 1em; }
+
+/* a light that follows the pointer over cards */
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(158 240 168 / .22), transparent 45%); }
+.spot:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan__line, .scan__box, .reveal__scan { display: none; }
+  .reveal__frame { clip-path: inset(36% 6% 5% 6% round 28px); }
+}
+
+/* ---------- hero: the app on a phone in 3D ---------- */
+main > .hero3d { overflow: hidden; height: auto; min-height: 100svh; padding-bottom: var(--s-8); }
+main > section.hero3d > .wrap.hero3d__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: none; align-items: start; column-gap: 24px; height: 100%; position: relative; z-index: 1; }
+.hero3d__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(48% 60% at 72% 52%, rgb(158 240 168 / .45), transparent 70%), radial-gradient(30% 40% at 90% 20%, rgb(40 92 43 / .12), transparent 70%); }
+.hero3d__pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--s-5); padding: 6px 14px 6px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--vc-line); font: 500 14px/1.2 var(--font-text); color: var(--vc-forest); box-shadow: 0 6px 20px -12px rgb(23 62 34 / .4); }
+.hero3d__pill span { width: 8px; height: 8px; border-radius: 50%; background: #2fbf4a; box-shadow: 0 0 0 4px rgb(47 191 74 / .18); }
+.hero3d h1 { margin: 0; max-width: 15ch; text-wrap: balance; font: 400 clamp(46px, min(6vw, 10svh), 92px)/.96 var(--font-display); letter-spacing: -0.045em; }
+.hero3d .hero__lead { margin: var(--s-6) 0 0; max-width: 52ch; font-size: clamp(16px, min(1.3vw, 2.3svh), 20px); line-height: 1.5; }
+.hero3d .btn-row { margin-top: var(--s-6); }
+.hero3d__facts { display: flex; gap: var(--s-6); margin: var(--s-7) 0 0; padding: var(--s-5) 0 0; border-top: 1px solid var(--vc-line); }
+.hero3d__facts div { display: grid; gap: 4px; }
+.hero3d__facts dt { font: 500 28px/1 var(--font-display); letter-spacing: -0.03em; color: var(--vc-forest-dark); }
+.hero3d__facts dd { margin: 0; font-size: 14px; color: var(--p-muted); max-width: 18ch; }
+.hero3d__stage { position: relative; align-self: start; height: min(660px, calc(100svh - var(--nav) - 64px)); display: grid; place-items: center; perspective: 1800px; }
+.phone3d-fit { display: grid; place-items: center; transform-origin: 50% 40%; }
+@media (min-width: 1024px) and (max-height: 860px) { .phone3d-fit { transform: scale(.88); } }
+@media (min-width: 1024px) and (max-height: 760px) { .phone3d-fit { transform: scale(.76); } .hero3d__facts { margin-top: var(--s-6); } .hero3d__pill { margin-bottom: var(--s-4); } }
+@media (min-width: 1024px) and (max-height: 660px) { .phone3d-fit { transform: scale(.64); } }
+.phone3d { position: relative; width: 290px; height: 600px; transform-style: preserve-3d; }
+.phone3d__body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-22deg) rotateX(8deg) rotateZ(2deg); }
+.phone3d__layer { position: absolute; inset: 0; border-radius: 48px; background: linear-gradient(90deg, #0c120e, #47574c 48%, #0c120e); transform: translateZ(calc(var(--i) * -1px)); }
+.phone3d__front { position: absolute; inset: 0; border-radius: 48px; background: #0a0f0c; padding: 11px; transform: translateZ(0.5px); backface-visibility: hidden; box-shadow: inset 0 0 0 1.5px #56665b, inset 0 0 0 3px #0a0f0c, 0 50px 80px -40px rgb(10 30 15 / .55); }
+.phone3d__back { position: absolute; inset: 0; border-radius: 48px; background: linear-gradient(150deg, #33653a, #173e22 70%); transform: translateZ(-15px) rotateY(180deg); backface-visibility: hidden; display: grid; place-items: center; }
+.phone3d__back img { width: 64px; height: auto; opacity: .85; }
+.phone3d__cams { position: absolute; left: 22px; top: 22px; width: 96px; height: 96px; border-radius: 28px; background: rgb(0 0 0 / .25); display: grid; grid-template-columns: 1fr 1fr; place-items: center; padding: 10px; gap: 6px; }
+.phone3d__cams i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4b5d52, #070a08 60%); box-shadow: 0 0 0 3px #22302a; }
+.phone3d__cams i:nth-child(3) { width: 12px; height: 12px; }
+.phone3d__screen { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: var(--p-bg); display: flex; flex-direction: column; color: var(--p-ink); font: 400 13px/1.3 var(--font-text); }
+.ps-status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 6px; font-size: 13px; }
+.ps-status b { font-weight: 600; }
+.ps-island { position: absolute; left: 50%; top: 9px; translate: -50% 0; width: 92px; height: 26px; border-radius: 99px; background: #0a0f0c; }
+.ps-icons { display: flex; gap: 3px; align-items: flex-end; }
+.ps-icons i { width: 4px; border-radius: 1px; background: var(--p-ink); }
+.ps-icons i:nth-child(1) { height: 5px; } .ps-icons i:nth-child(2) { height: 8px; } .ps-icons i:nth-child(3) { height: 11px; }
+.ps-bar { display: flex; align-items: center; gap: 8px; padding: 6px 16px 10px; }
+.ps-bar img { width: 24px; height: 22px; }
+.ps-bar b { font-weight: 500; font-size: 15px; }
+.ps-bar span { margin-left: auto; color: var(--p-muted); font-size: 12px; }
+.ps-cam { position: relative; flex: 1; min-height: 0; margin: 0 12px 0; border-radius: 18px; overflow: hidden; background: #1b221d; }
+.ps-cam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+.ps-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #9ef0a8; box-shadow: 0 0 16px 4px rgb(158 240 168 / .75); opacity: 0; }
+.ps-box { position: absolute; left: 7%; top: 5%; width: 86%; height: 56%; border: 2px solid #9ef0a8; border-radius: 12px; }
+.ps-box em { position: absolute; left: 8px; top: 8px; font: 500 12px/1 var(--font-text); font-style: normal; color: #123317; background: #9ef0a8; padding: 4px 8px; border-radius: 6px; }
+.ps-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px 16px; }
+.ps-thumb { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #e4ebe6; }
+.ps-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ps-sheet { position: absolute; left: 12px; right: 12px; bottom: 14px; margin: 0; padding: 12px 14px; background: #fff; border-radius: 18px; border: 1px solid var(--vc-line); box-shadow: 0 10px 30px -16px rgb(23 62 34 / .4); display: grid; gap: 6px; }
+.ps-lbl { font-size: 11px; color: var(--p-muted); }
+.ps-val { display: flex; align-items: baseline; gap: 4px; }
+.ps-val b { font: 500 40px/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); font-variant-numeric: tabular-nums; }
+.ps-val small { color: var(--p-muted); font-size: 13px; }
+.ps-chip { margin-left: auto; align-self: center; border-radius: 99px; padding: 3px 9px; font-size: 11px; font-weight: 500; background: var(--vc-mint); color: var(--vc-forest); }
+.ps-scale { position: relative; height: 7px; border-radius: 99px; background: linear-gradient(90deg, #ef4444 0 30%, #f59e0b 30% 45%, #10b981 45% 75%, #f59e0b 75%); }
+.ps-scale i { position: absolute; top: -4px; left: 56.25%; width: 4px; height: 15px; margin-left: -2px; border-radius: 2px; background: var(--p-ink); }
+.ps-range { font-size: 11px; color: var(--p-muted); }
+.chip3d { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgb(255 255 255 / .94); border: 1px solid rgb(38 51 43 / .08); box-shadow: 0 20px 40px -18px rgb(23 62 34 / .45); font: 500 14px/1.2 var(--font-text); color: var(--p-ink); white-space: nowrap; }
+.chip3d--a { left: calc(50% - 250px); top: 24%; }
+.chip3d--b { left: calc(50% + 120px); top: 46%; display: grid; gap: 2px; padding: 14px 18px; }
+.chip3d--b small { font-size: 12px; color: var(--p-muted); font-weight: 400; }
+.chip3d--b b { font: 500 34px/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); }
+.chip3d--b span { font-size: 12px; color: var(--vc-forest); }
+.chip3d--c { left: calc(50% - 240px); top: 70%; }
+.chip3d--d { left: calc(50% + 40px); top: 9%; }
+.chip3d__dot { width: 9px; height: 9px; border-radius: 50%; background: #2fbf4a; box-shadow: 0 0 0 4px rgb(47 191 74 / .18); }
+.chip3d__dot--warn { background: #ef4444; box-shadow: 0 0 0 4px rgb(239 68 68 / .16); }
+.chip3d__ico { display: grid; place-items: center; height: 26px; padding: 0 8px; border-radius: 8px; background: var(--vc-mint); color: var(--vc-forest); font-size: 12px; }
+.hero3d__shadow { position: absolute; left: 50%; bottom: 2%; width: 340px; height: 40px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(23 62 34 / .35), transparent); filter: blur(6px); pointer-events: none; }
+@media (max-width: 1023px) {
+  main > .hero3d { height: auto; min-height: 100svh; }
+  main > section.hero3d > .wrap.hero3d__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  .hero3d__stage { height: 600px; }
+  .phone3d-fit { transform: scale(.86); }
+}
+@media (max-width: 639px) {
+  .hero3d h1 { font-size: clamp(42px, 12.4vw, 56px); }
+  .hero3d__facts { gap: var(--s-5); }
+  .hero3d__facts dt { font-size: 22px; }
+  .hero3d__stage { height: 500px; }
+  .phone3d-fit { transform: scale(.72); }
+  .chip3d--c, .chip3d--d { display: none; }
+  .chip3d--a { left: 2%; top: 18%; }
+  .chip3d--b { left: auto; right: 2%; top: 58%; }
+}
+
+/* ---------- the herd as the app sees it: no pin ---------- */
+main > .reveal-sec { height: auto; overflow: visible; padding: var(--padt) 0 var(--s-8); }
+.reveal__head { padding-top: 0; }
+.reveal__frame { position: relative; inset: auto; height: 82svh; margin-top: var(--s-7); clip-path: inset(0 max(var(--gut), calc((100% - 1280px) / 2)) 0 max(var(--gut), calc((100% - 1280px) / 2)) round 28px); }
+.reveal__media { top: 0; translate: -50% 0; width: max(100%, calc(82svh * 4 / 3)); transform-origin: 50% 0; }
+@media (max-width: 639px) {
+  .reveal__frame { height: auto; aspect-ratio: 4 / 3; clip-path: inset(0 16px 0 16px round 20px); }
+  .reveal__media { width: 100%; top: 0; translate: -50% 0; transform-origin: 50% 0; }
+  .reveal__chip { bottom: 12px; font-size: 12px; padding: 8px 12px; }
+}
+
+/* ---------- how it works: click a step, replay ---------- */
+#como .flow li { cursor: pointer; border-radius: 12px; padding-inline: 12px; margin-inline: -12px; transition: opacity .35s, background-color .25s; }
+#como .flow li:hover { background: rgb(255 255 255 / .55); }
+#como .flow li:focus-visible { outline: 2px solid var(--vc-forest); outline-offset: 2px; }
+.flow__replay { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-5); min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgb(38 51 43 / .2); background: #fff; color: var(--p-ink); font: 500 15px var(--font-text); cursor: pointer; transition: background-color .2s, transform .2s; }
+.flow__replay svg { width: 16px; height: 16px; }
+.flow__replay:hover { background: var(--vc-mint); }
+.flow__replay:active { transform: scale(.97); }
+
+/* ---------- contact ---------- */
+main > .contact-sec { height: auto; padding: 140px 0 120px; background: radial-gradient(40% 50% at 85% 30%, rgb(158 240 168 / .35), transparent 70%), var(--p-bg); }
+main > section.contact-sec > .wrap.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.contact__label { margin: 0 0 var(--s-5); font: 500 14px/1 var(--font-mono); color: var(--vc-forest); }
+.contact__intro h2 { margin: 0; font: 400 clamp(40px, 4.8vw, 68px)/1 var(--font-display); letter-spacing: -0.04em; }
+.contact__intro .t-lead { margin: var(--s-5) 0 0; max-width: 40ch; }
+.contact__team { display: flex; align-items: center; gap: 16px; margin-top: var(--s-7); font-size: 15px; color: var(--p-muted); line-height: 1.4; }
+.contact__team b { color: var(--p-ink); font-weight: 500; }
+.contact__faces { display: flex; }
+.contact__faces img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 3px solid var(--p-bg); margin-left: -14px; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.contact__faces img:first-child { margin-left: 0; }
+.contact__faces img:hover { transform: translateY(-4px); }
+.contact__links { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: 4px; }
+.contact__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.cform { position: relative; overflow: hidden; display: grid; gap: 18px; padding: 40px; border-radius: 28px; background: #fff; border: 1px solid var(--vc-line); box-shadow: 0 40px 80px -40px rgb(23 62 34 / .35); }
+.cform__topics { border: 0; padding: 0; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cform__topics legend { padding: 0; margin-bottom: 12px; font: 500 16px var(--font-text); }
+.ctopic { position: relative; }
+.ctopic input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ctopic span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--vc-line); background: var(--p-bg); font: 500 15px var(--font-text); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s, transform .2s; }
+.ctopic:hover span { border-color: rgb(40 92 43 / .4); }
+.ctopic input:checked + span { background: var(--vc-forest); border-color: var(--vc-forest); color: #fff; }
+.ctopic input:checked + span::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ctopic input:focus-visible + span { outline: 2px solid var(--vc-forest); outline-offset: 2px; }
+.ctopic input:active + span { transform: scale(.97); }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cfield { position: relative; }
+.cfield :is(input, textarea) { display: block; width: 100%; min-height: 62px; padding: 28px 16px 10px; border: 1px solid var(--vc-line); border-radius: 14px; background: var(--p-bg); font: 400 16px/1.4 var(--font-text); color: var(--p-ink); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.cfield textarea { min-height: 140px; resize: vertical; }
+.cfield :is(input, textarea):hover { border-color: rgb(40 92 43 / .35); }
+.cfield :is(input, textarea):focus { outline: none; border-color: var(--vc-forest); background: #fff; box-shadow: 0 0 0 4px rgb(40 92 43 / .14); }
+.cfield label { position: absolute; left: 17px; top: 20px; font: 400 16px/1 var(--font-text); color: var(--p-muted); pointer-events: none; transform-origin: 0 0; transition: transform .22s cubic-bezier(.22,1,.36,1), color .2s; }
+.cfield :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label { transform: translateY(-10px) scale(.78); color: var(--vc-forest); }
+.cfield__err { display: none; margin: 6px 2px 0; font-size: 14px; color: #93000a; }
+.cfield.is-bad :is(input, textarea) { border-color: #ba1a1a; }
+.cfield.is-bad .cfield__err { display: block; }
+.cform__send { justify-self: start; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--vc-forest); color: #fff; font: 500 17px var(--font-text); cursor: pointer; transition: background-color .25s; }
+.cform__send:hover { background: var(--vc-forest-dark); }
+.cform__send::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .28), transparent); transform: skewX(-20deg); transition: left .7s cubic-bezier(.22,1,.36,1); }
+.cform__send:hover::before { left: 130%; }
+.cform__send .m-arrow { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cform__note { margin: -6px 0 0; font-size: 14px; color: var(--p-muted); }
+.cform__done { position: absolute; inset: 0; display: flex; align-items: center; gap: 24px; padding: 40px; background: #fff; }
+.cform__done[hidden] { display: none; }
+.cform__done svg { flex: none; width: 72px; height: 72px; fill: none; stroke: var(--vc-forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cform__done circle { stroke: #9ef0a8; stroke-dasharray: 151; stroke-dashoffset: 151; }
+.cform__done path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.cform__done.is-on circle { animation: cf-draw .7s cubic-bezier(.22,1,.36,1) forwards; }
+.cform__done.is-on path { animation: cf-draw .5s .45s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cf-draw { to { stroke-dashoffset: 0; } }
+.cform__done b { display: block; font: 500 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.cform__done p { margin: 6px 0 8px; color: var(--p-muted); max-width: 38ch; }
+.cform__done .link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 44px; }
+@media (max-width: 1023px) { main > section.contact-sec > .wrap.contact__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 639px) {
+  main > .contact-sec { padding: 96px 0 72px; }
+  .cform { padding: 24px; border-radius: 22px; }
+  .cform__row { grid-template-columns: minmax(0, 1fr); }
+  .cform__send { justify-self: stretch; justify-content: center; }
+  .cform__done { flex-direction: column; align-items: flex-start; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .cform__done circle, .cform__done path { stroke-dashoffset: 0; animation: none !important; } }
+
+/* ---------- footer ---------- */
+.vfoot { background: var(--vc-forest-dark); color: #e5f7e9; padding-top: 96px; overflow: hidden; }
+.vfoot__top { display: grid; grid-template-columns: minmax(0, 4fr) repeat(4, minmax(0, 2fr)); gap: 24px; }
+.vfoot .nav__logo { color: #f8fbf9; font: 500 24px var(--font-display); display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.vfoot__brand p { margin: var(--s-4) 0 0; color: rgb(229 247 233 / .72); max-width: 28ch; }
+.vfoot__col h3 { margin: 0 0 var(--s-3); font: 500 13px/1 var(--font-text); color: #9ef0a8; }
+.vfoot__col ul { list-style: none; margin: 0; padding: 0; }
+.vfoot__col a { display: inline-flex; align-items: center; min-height: 40px; color: #f8fbf9; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.22,1,.36,1); }
+.vfoot__col a:hover { background-size: 100% 1px; }
+.vfoot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgb(229 247 233 / .14); font-size: 14px; color: rgb(229 247 233 / .7); }
+.vfoot__legal a { color: inherit; }
+.vfoot__word { margin-top: 40px; text-align: center; line-height: .78; white-space: nowrap; user-select: none; }
+.vfoot__word span { display: inline-block; font: 500 clamp(88px, 22.5vw, 340px)/.78 var(--font-display); letter-spacing: -0.06em; color: #9ef0a8; transform: translateY(14%); }
+@media (max-width: 1023px) { .vfoot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } .vfoot__brand { grid-column: 1 / -1; } }
+
+/* motion layer: the hero waits for its entrance (released by the script, or after 1.6 s) */
+html.vm-wait :is(.hero3d__copy > *, .hero3d__stage) { visibility: hidden; }
+.vm-line { padding-bottom: .06em; }
+.scroll-progress { position: fixed; left: 0; right: 0; top: var(--nav); height: 2px; z-index: 11; pointer-events: none; }
+.scroll-progress i { display: block; height: 100%; background: var(--vc-forest); transform: scaleX(0); transform-origin: left; }
+.ticker { overflow: hidden; border-block: 1px solid var(--vc-line); background: var(--vc-forest-dark); color: #e5f7e9; padding: 18px 0; }
+.ticker__track { display: flex; width: max-content; }
+.ticker__track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font: 400 clamp(18px, 2vw, 26px)/1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
+.ticker__track span::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #9ef0a8; }
+
+/* how it works: the stage */
+.pipe { position: relative; width: 100%; height: min(640px, calc(100svh - 200px)); border-radius: var(--r-lg); overflow: hidden; background: #101512; }
+.pipe__photo { position: absolute; inset: 0; overflow: hidden; }
+.pipe__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform-origin: 50% 18%; display: block; }
+.pipe__dim { position: absolute; inset: 0; background: rgb(10 20 12 / .45); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 62%, 94% 62%, 94% 4%, 6% 4%, 6% 62%, 0 62%); }
+.pipe__box { position: absolute; left: 6%; top: 4%; width: 88%; height: 58%; border: 2px solid #9ef0a8; border-radius: 12px; }
+.pipe__box span { position: absolute; left: -2px; top: -2px; transform: translateY(-100%); background: #9ef0a8; color: #123317; font: 500 14px var(--font-text); padding: 4px 10px; border-radius: 8px 8px 8px 0; }
+.pipe__box span { top: 10px; left: 10px; transform: none; border-radius: 8px; }
+.pipe__shot { position: absolute; bottom: 6%; left: var(--x); width: 28%; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; border: 3px solid #fff; transform: rotate(var(--r)); box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6); }
+.pipe__shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pipe__dots { position: absolute; inset: 6%; display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-content: center; }
+.pipe__dots i { aspect-ratio: 1; border-radius: 2px; background: #9ef0a8; opacity: 0; }
+.pipe__tag { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); background: rgb(16 21 18 / .8); color: #e5f7e9; border: 1px solid rgb(158 240 168 / .4); font: 500 14px var(--font-mono); padding: 8px 14px; border-radius: 99px; opacity: 0; white-space: nowrap; }
+.pipe__out { position: absolute; left: 8%; right: 8%; top: 50%; translate: 0 -50%; background: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 10px; opacity: 0; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+.pipe__out .lbl { color: var(--p-muted); font-size: 14px; }
+.pipe__out b { font: 500 clamp(56px, 7vw, 88px)/1 var(--font-display); letter-spacing: -0.04em; color: var(--vc-forest-dark); font-variant-numeric: tabular-nums; }
+.pipe__scale { position: relative; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #ef4444 0 33%, #10b981 33% 83%, #f59e0b 83%); margin-top: 6px; }
+.pipe__marker { position: absolute; top: -6px; left: 66.6%; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--p-ink); }
+.pipe__ticks { display: flex; justify-content: space-between; font: 500 13px var(--font-mono); color: var(--p-muted); }
+.flow-wrap { position: relative; margin-top: var(--s-6); padding-left: 20px; }
+.flow__bar { position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: rgb(38 51 43 / .14); }
+.flow__bar i { display: block; height: 100%; background: var(--vc-forest); transform: scaleY(0); transform-origin: top; }
+#como .flow { margin: 0; }
+#como .flow li { transition: opacity .35s; }
+html:not(.vm-still) #como .flow li:not(.is-on) { opacity: .4; }
+#como .flow li.is-done { opacity: .62; }
+@media (max-width: 1023px) { .pipe { height: 520px; } }
+@media (max-width: 639px) { .pipe { height: 600px; } html:not(.vm-still) #como .flow li:not(.is-on) { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html #como .flow li { opacity: 1 !important; }
+  .pipe__shot, .pipe__dots, .pipe__tag, .pipe__dim, .pipe__box { display: none; }
+  .pipe__photo { opacity: .25; }
+  .pipe__out { opacity: 1; }
+}
+
+.res__note { margin: var(--s-7) 0 0; font-size: 15px; color: rgb(248 251 249 / .7); max-width: 62ch; }
+
+/* team */
+.team { --fig-h: clamp(200px, 33svh, 320px); }
+.team--2 { --fig-h: clamp(220px, 48svh, 440px); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .team--3 > .person-card { grid-column: span 4; }
+  .team--2 > .person-card { grid-column: span 6; }
+  .team { --fig-h: 240px; } .team--2 { --fig-h: 420px; }
+  .person-card h3 { font-size: 18px; }
+}
+.person-card { display: grid; gap: var(--s-2); align-content: start; }
+.person-card figure { margin: 0 0 var(--s-2); height: var(--fig-h); border-radius: var(--r-lg); overflow: hidden; background: #eef2ef; }
+.person-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.person-card:hover img { transform: scale(1.03); }
+.person-card h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.person-card p { margin: 0; color: var(--p-muted); font-size: 16px; line-height: 1.4; }
+.person-card .links { display: grid; }
+.person-card .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; overflow-wrap: anywhere; }
+#equipo .section-head p { max-width: 62ch; }
+@media (max-width: 639px) {
+  #demo .start-7 { min-width: 0; }
+  .device { width: 100%; max-width: 300px; }
+  .team { --fig-h: 150px; } .team--2 { --fig-h: 300px; }
+  #equipo .section-head p { display: none; }
+  .team--2 { margin-top: var(--s-6); }
+  .team > .person-card { grid-column: span 6; }
+  .team--3 > .person-card:last-child { grid-column: 1 / -1; }
+  .person-card h3 { font-size: 17px; }
+  .person-card .links { display: grid; }
+  .person-card .links a { font-size: 13px; min-height: 40px; }
+}
+</style>
+<noscript><style>html .pipe__shot, html .pipe__dots, html .pipe__tag, html .pipe__dim, html .pipe__box { display: none; } html .pipe__out { opacity: 1; } html .pipe__photo { opacity: .25; }</style></noscript>
+</head>
+<body>
+<!-- type: software (an app; site-kind software)
+     deal: hero triptych, nav mega, close word, footer dark, rhythm surface-pairs (#como and #resultados on the surface band), buttons arrow, mark: the client's own logo, ground sage
+     palette: the client's own colours through start.mjs brand (the forest green, mint and page ground of the Android app); pairing familjen
+     moments: iris-opens (#como, the surface band opens), counter-rolls (#resultados, the proof figures) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><img src="assets/img/logo.png" alt="" width="40" height="37">Vacones</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#bcs">Producto <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Conocer</p>
+              <a href="#bcs">Qué mide<span>La escala de 1 a 5</span></a>
+              <a href="#demo">Demo<span>Un análisis paso a paso</span></a>
+              <a href="#como">Cómo funciona<span>De la foto al BCS</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Usar</p>
+              <a href="#hato">Tu hato<span>Fichas e historial por arete</span></a>
+              <a href="#faq">Preguntas<span>Rango, razas y límites</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#demo">
+              <div class="panel"><img class="frame__img" src="assets/img/rear-rump-500.webp" alt="Grupa de una vaca Holstein vista desde atrás" width="500" height="600"></div>
+              <span class="t-card">Recorte de la grupa</span>
+              <span class="t-small muted">Lo que mira el modelo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#resultados">Resultados</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hato">App</a></div>
+      <div class="nav__item"><a class="nav__link" href="#equipo">Equipo</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/Vacones">GitHub</a>
+      <a class="btn btn--primary" data-magnetic href="#contacto">Contactar al equipo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<main id="top">
+  <section class="hero hero3d" aria-labelledby="hero-h">
+    <div class="hero3d__glow" aria-hidden="true"></div>
+    <div class="wrap hero3d__grid">
+      <div class="hero3d__copy">
+        <p class="hero3d__pill"><span></span>App para ganado lechero</p>
+        <h1 id="hero-h">Condición corporal de vacas, en tres fotos</h1>
+        <p class="hero__lead">Le tomas tres fotos por detrás a una vaca Holstein y Vacones te da su condición corporal en la escala de 1 a 5 que usan los veterinarios. En casi 9 de cada 10 vacas, el resultado quedó a un cuarto de punto o menos de lo que calificó el veterinario.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" data-magnetic href="#contacto">Contactar al equipo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#demo">Probar la demo</a>
+        </div>
+        <dl class="hero3d__facts">
+          <div><dt>3 fotos</dt><dd>por vaca, tomadas desde atrás</dd></div>
+          <div><dt>98&nbsp;%</dt><dd>a medio punto o menos del veterinario</dd></div>
+          <div><dt>1 a 5</dt><dd>la escala que usan los veterinarios</dd></div>
+        </dl>
+      </div>
+      <div class="hero3d__stage" role="img" aria-label="La app Vacones en un teléfono: encuentra la grupa de una vaca y muestra un BCS de 3.25">
+        <div class="phone3d-fit"><div class="phone3d" id="phone3d">
+          <div class="phone3d__body">
+            <i class="phone3d__layer" style="--i: 1"></i><i class="phone3d__layer" style="--i: 2"></i><i class="phone3d__layer" style="--i: 3"></i><i class="phone3d__layer" style="--i: 4"></i><i class="phone3d__layer" style="--i: 5"></i><i class="phone3d__layer" style="--i: 6"></i><i class="phone3d__layer" style="--i: 7"></i><i class="phone3d__layer" style="--i: 8"></i><i class="phone3d__layer" style="--i: 9"></i><i class="phone3d__layer" style="--i: 10"></i><i class="phone3d__layer" style="--i: 11"></i><i class="phone3d__layer" style="--i: 12"></i><i class="phone3d__layer" style="--i: 13"></i><i class="phone3d__layer" style="--i: 14"></i>
+            <div class="phone3d__back"><img src="assets/img/logo-light.png" alt="" width="52" height="48"><span class="phone3d__cams"><i></i><i></i><i></i></span></div>
+            <div class="phone3d__front">
+              <div class="phone3d__screen">
+                <div class="ps-status"><b>9:41</b><span class="ps-island"></span><span class="ps-icons"><i></i><i></i><i></i></span></div>
+                <div class="ps-bar"><img src="assets/img/logo.png" alt="" width="26" height="24"><b>Análisis</b><span>Arete 2031</span></div>
+                <div class="ps-cam">
+                  <img src="assets/img/rear-cow-560.webp" alt="" width="560" height="1240">
+                  <i class="ps-scan"></i>
+                  <span class="ps-box"><em>Grupa</em></span>
+                </div>
+                <div class="ps-thumbs"><span class="ps-thumb"><img src="assets/img/rear-cow-560.webp" alt="" style="object-position: 50% 10%"></span><span class="ps-thumb"><img src="assets/img/rear-cow-560.webp" alt="" style="object-position: 50% 22%"></span><span class="ps-thumb"><img src="assets/img/rear-cow-560.webp" alt="" style="object-position: 42% 16%"></span></div>
+                <div class="ps-sheet">
+                  <span class="ps-lbl">Condición corporal (BCS)</span>
+                  <div class="ps-val"><b>3.25</b><small>/ 5.0</small><span class="ps-chip">En rango</span></div>
+                  <div class="ps-scale"><i></i></div>
+                  <span class="ps-range">Valor probable entre 3.00 y 3.50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+            <div class="chip3d chip3d--a"><span class="chip3d__dot"></span>Grupa encontrada</div>
+            <div class="chip3d chip3d--b"><small>BCS estimado</small><b>3.25</b><span>En rango</span></div>
+            <div class="chip3d chip3d--c"><span class="chip3d__ico">3/3</span>Fotos listas</div>
+            <div class="chip3d chip3d--d"><span class="chip3d__dot chip3d__dot--warn"></span>Arete 1187 · posible vaca flaca</div>
+        <div class="hero3d__shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__track">
+    <span>Tres fotos traseras</span><span>BCS de 1 a 5</span><span>Alerta de vaca flaca</span><span>Historial por arete</span><span>98&nbsp;% a medio punto del veterinario</span><span>Pensada para vacas Holstein</span><span>App para Android</span><span>Hecha en el Tec de Monterrey</span>
+  </div></div>
+
+  <section class="statement-sec" id="problema" aria-labelledby="problema-h">
+    <div class="wrap">
+      <p class="statement__label">El problema</p>
+      <h2 id="problema-h" class="statement__text">Hoy, para saber si una vaca está perdiendo condición, alguien con experiencia tiene que revisarla de cerca, una por una. <em>Con Vacones bastan tres fotos y un teléfono.</em></h2>
+    </div>
+  </section>
+
+  <section class="reveal-sec" id="vista" aria-labelledby="vista-h">
+    <div class="reveal__head wrap">
+      <h2 id="vista-h">Así ve Vacones a tus vacas</h2>
+      <p class="t-lead">Primero ubica la grupa de cada vaca: la zona de la cadera y la cola, donde se nota si le sobra o le falta grasa.</p>
+    </div>
+    <div class="reveal__frame" id="reveal-frame">
+      <div class="reveal__media">
+        <img src="assets/img/rear-herd-1800.webp" width="1800" height="1350" alt="Tres vacas Holstein vistas desde atrás en un establo con paja, con la grupa de cada una marcada" loading="lazy" data-source="stand-in" data-subject="vacas Holstein desde atrás">
+        <i class="reveal__scan"></i>
+        <span class="reveal__box" style="left: 5%; top: 8%; width: 26%; height: 31%"><em>Grupa 1</em></span>
+        <span class="reveal__box" style="left: 31%; top: 8%; width: 37%; height: 35%"><em>Grupa 2</em></span>
+        <span class="reveal__box" style="left: 72%; top: 6%; width: 26%; height: 42%"><em>Grupa 3</em></span>
+      </div>
+      <p class="reveal__chip"><span></span>3 grupas encontradas · listas para estimar el BCS</p>
+    </div>
+  </section>
+
+  <section class="section g2m" id="bcs" aria-labelledby="bcs-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="bcs-h">Qué mide el BCS. <span class="muted">Cuánta grasa de reserva tiene una vaca, de 1 a 5.</span></h2>
+          <p class="t-lead">Con 2.50 una vaca está delgada; con 3.25, en buena condición. Ese número ayuda a decidir cómo alimentarla, cuándo planear su reproducción y cómo cuidar su salud mientras da leche.</p>
+          <p>Hoy lo calcula a ojo alguien con experiencia, vaca por vaca, fijándose en los huesos de la cadera y la base de la cola. Toma tiempo, y dos personas pueden darle números distintos a la misma vaca.</p>
+          <p class="t-small muted">Mueve la escala para ver qué cambia en la grupa.</p>
+        </div>
+        <div class="span-6 start-7 frame ui ui-scale" data-visual>
+          <div class="scale-panel">
+            <div class="scale-read">
+              <output id="bcs-out" for="bcs-range" aria-live="polite">3.00</output>
+              <span class="scale-state" id="bcs-state">Condición adecuada</span>
+            </div>
+            <svg class="rump" id="rump" viewBox="0 0 400 270" role="img" aria-label="Grupa de una vaca vista desde atrás; la forma cambia con el BCS elegido">
+              <path class="body" id="rump-body" d=""/>
+              <path class="thurl" id="rump-thurl" d=""/>
+              <path class="lig" id="rump-lig" d=""/>
+              <path class="tail" id="rump-tail" d=""/>
+              <path class="bone" id="rump-pins" d=""/>
+              <text x="14" y="30">Gancho</text>
+              <text x="336" y="30">Gancho</text>
+              <text x="236" y="150">Isquiones</text>
+            </svg>
+            <p class="scale-desc" id="bcs-desc">Los ganchos se ven más redondeados.</p>
+            <div>
+              <label class="t-label" for="bcs-range">BCS</label>
+              <input class="scale-range" id="bcs-range" type="range" min="2.25" max="3.75" step="0.25" value="3">
+              <div class="scale-ticks" aria-hidden="true"><span>2.25</span><span>2.75</span><span>3.25</span><span>3.75</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="demo-h">Un análisis en tres pasos</h2>
+          <p class="t-lead">Pruébala aquí con la foto de una vaca de ejemplo. En la app real, el cálculo se hace en la nube.</p>
+          <ol class="steps" id="demo-steps">
+            <li class="is-on"><span><b>Toma tres fotos de la grupa</b>Párate detrás de la vaca y encuadra de la cadera a la cola.</span></li>
+            <li><span><b>Vacones encuentra la grupa</b>La recorta y deja fuera el corral.</span></li>
+            <li><span><b>Lee el BCS y guárdalo</b>Con su margen, en la ficha de esa vaca.</span></li>
+          </ol>
+        </div>
+        <div class="span-6 start-7" style="display:grid">
+          <div class="device ui ui-phone" role="group" aria-label="Simulación de la app Vacones">
+            <div class="device__screen">
+              <div class="device__bar"><img src="assets/img/logo.png" alt="" width="26" height="24" loading="lazy">Análisis<span id="dv-cow">Arete 2031</span></div>
+              <div class="scr is-on" data-scr="cam">
+                <div class="cam">
+                  <img src="assets/img/rear-cow-560.webp" alt="Vaca Holstein vista desde atrás en un establo con paja" width="560" height="1240" style="object-position: 50% 12%" loading="lazy" data-source="stand-in" data-subject="vaca Holstein desde atrás">
+                  <div class="cam__guide"></div>
+                  <div class="cam__box" id="dv-box" hidden><span>Grupa encontrada</span></div>
+                  <div class="cam__hint" id="dv-hint">Encuadra la grupa completa desde atrás.</div>
+                  <div class="cam__flash" id="dv-flash"></div>
+                </div>
+                <div class="thumbs" id="dv-thumbs"><span>1</span><span>2</span><span>3</span></div>
+                <div class="prog" hidden id="dv-prog"><i></i></div>
+                <button class="dbtn" type="button" id="dv-shoot">Tomar foto 1 de 3</button>
+              </div>
+              <div class="scr" data-scr="res">
+                <div class="res">
+                  <span class="lbl">Puntuación de condición corporal (BCS)</span>
+                  <span class="val">3.25 <small>/ 5.0</small></span>
+                  <span class="range">Valor probable entre 3.00 y 3.50.</span>
+                  <div class="bar"><i></i></div>
+                  <div class="scale-lbls"><span>1 Muy baja</span><span>3 Moderada</span><span>5 Muy alta</span></div>
+                  <span class="chip" style="justify-self:start">● En rango</span>
+                  <span class="lbl">3 de 3 fotos utilizadas</span>
+                </div>
+                <button class="dbtn" type="button" id="dv-save">Guardar en ficha de ganado</button>
+                <span class="saved" id="dv-saved" role="status">Guardado en la ficha del arete 2031</span>
+                <button class="dbtn dbtn--ghost" type="button" id="dv-again">Realizar nuevo análisis</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="como" style="--hm: 2" aria-labelledby="como-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 como__text">
+          <h2 id="como-h">Cómo calcula el BCS</h2>
+          <p class="t-lead">Mira solo la grupa, igual que un veterinario cuando califica a una vaca desde atrás.</p>
+          <div class="flow-wrap">
+            <div class="flow__bar" aria-hidden="true"><i></i></div>
+            <ol class="flow" id="flow">
+              <li tabindex="0" role="button" data-step="0"><b>Recibe tres fotos</b><p>De la misma vaca. Con tres fotos el resultado sale más estable que con una.</p></li>
+              <li tabindex="0" role="button" data-step="1"><b>Encuentra la grupa</b><p>Un detector de objetos (YOLO), entrenado con fotos que marcó el equipo, la ubica y la recorta. Si no la encuentra, te pide otra foto.</p></li>
+              <li tabindex="0" role="button" data-step="2"><b>Describe su forma</b><p>DINOv2, un modelo de visión de Meta, convierte ese recorte en 768 números que describen su forma y textura.</p></li>
+              <li tabindex="0" role="button" data-step="3"><b>Calcula el BCS</b><p>Un modelo entrenado con calificaciones de veterinarios convierte esos números en un BCS, en pasos de 0.25.</p></li>
+            </ol>
+          </div>
+          <button class="flow__replay" type="button" id="flow-replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ver de nuevo</button>
+        </div>
+        <div class="span-6 start-7">
+          <div class="pipe ui ui-pipe" id="pipe" role="img" aria-label="Tres fotos traseras entran al sistema, que recorta la grupa, la describe con 768 números y devuelve un BCS de 3.25">
+            <div class="pipe__photo"><img src="assets/img/rear-cow-560.webp" alt="" width="560" height="1240" loading="lazy" data-source="stand-in" data-subject="vaca Holstein desde atrás"></div>
+            <div class="pipe__dim"></div>
+            <div class="pipe__box"><span>Grupa encontrada</span></div>
+            <div class="pipe__shot" style="--x: 8%; --r: -6deg"><img src="assets/img/rear-cow-560.webp" alt="" loading="lazy" style="object-position: 50% 10%"></div>
+            <div class="pipe__shot" style="--x: 36%; --r: 1deg"><img src="assets/img/rear-cow-560.webp" alt="" loading="lazy" style="object-position: 50% 20%"></div>
+            <div class="pipe__shot" style="--x: 64%; --r: 7deg"><img src="assets/img/rear-cow-560.webp" alt="" loading="lazy" style="object-position: 40% 15%"></div>
+            <div class="pipe__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pipe__tag">DINOv2 · 768 valores</span>
+            <div class="pipe__out">
+              <span class="lbl">BCS estimado</span>
+              <b>3.25</b>
+              <div class="pipe__scale"><i class="pipe__marker"></i></div>
+              <div class="pipe__ticks"><span>2.25</span><span>3.00</span><span>3.75</span></div>
+              <span>Valor probable entre 3.00 y 3.50 · En rango</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="resultados" style="--hm: 2" aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="res-h">Qué tan cerca queda del veterinario. <span class="muted">Probado con vacas que el modelo nunca había visto.</span></h2>
+      </div>
+      <div class="figs">
+        <div><p class="t-stat">98&nbsp;%</p><p>de las vacas quedaron a medio punto o menos de la calificación del veterinario.</p></div>
+        <div><p class="t-stat">86&nbsp;%</p><p>quedaron a un cuarto de punto o menos, el paso más chico de la escala.</p></div>
+        <div><p class="t-stat">77&nbsp;%</p><p>de las vacas delgadas activaron la alerta de vaca flaca.</p></div>
+      </div>
+      <p class="res__note">Comparamos cada resultado con la calificación que el equipo veterinario de Green Frontier le dio a esa misma vaca.</p>
+    </div>
+  </section>
+
+  <section class="section" id="hato" aria-labelledby="hato-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="hato-h">Cada vaca con su ficha</h2>
+        <p class="span-6 start-7 t-lead">Registras cada vaca con su número de arete y la asignas a su corral. Cada análisis que guardas se suma a su historial, así ves si gana o pierde condición con el tiempo.</p>
+      </div>
+      <div class="ui ui-app app fill" role="group" aria-label="Vista de la app: lista de vacas del rancho y ficha de la vaca elegida">
+        <div class="app__pane app__pane--list">
+          <div class="herd__head">Ganado <span>48 vacas activas</span></div>
+          <ul class="herd__list ui ui-list" id="herd">
+            <li><button type="button" aria-pressed="true" data-cow="1187"><b>#1187 · Lucera</b><small>Corral 2 · 28 nov</small><span class="chip" data-tone="low">2.75 · Flaca</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="2031"><b>#2031 · Canela</b><small>Corral 1 · 28 nov</small><span class="chip">3.25 · En rango</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="1456"><b>#1456 · Morita</b><small>Corral 3 · 27 nov</small><span class="chip">3.00 · En rango</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="1702"><b>#1702 · Paloma</b><small>Corral 1 · 27 nov</small><span class="chip">3.50 · En rango</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="1320"><b>#1320 · Estrella</b><small>Corral 4 · 26 nov</small><span class="chip">3.25 · En rango</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="1999"><b>#1999 · Nube</b><small>Corral 2 · sin análisis</small><span class="chip" data-tone="none">Sin BCS</span></button></li>
+            <li><button type="button" aria-pressed="false" data-cow="1588"><b>#1588 · Pinta</b><small>Corral 3 · 25 nov</small><span class="chip" data-tone="low">2.50 · Flaca</span></button></li>
+          </ul>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ficha ui ui-ficha" id="ficha">
+            <div class="ficha__top">
+              <h3 id="f-name">#1187 · Lucera</h3>
+              <p id="f-sub">Holstein Friesian · Corral 2</p>
+              <div class="ficha__bcs"><b id="f-bcs">2.75</b><small>Último BCS</small></div>
+            </div>
+            <div class="ficha__alert on" id="f-alert">Esta vaca podría estar flaca. Revisa su alimentación y confirma con el veterinario.</div>
+            <dl class="ficha__facts">
+              <div><dt>Lactancia</dt><dd id="f-lac">Primer tercio · 41 días</dd></div>
+              <div><dt>Análisis</dt><dd id="f-n">5 guardados</dd></div>
+              <div><dt>Último</dt><dd id="f-date">28 nov 2026</dd></div>
+            </dl>
+            <div class="trend">
+              <p>BCS de las últimas cinco evaluaciones</p>
+              <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+                <rect class="band" x="0" y="25" width="400" height="75"/>
+                <line class="grid-l" x1="0" x2="400" y1="25" y2="25"/><line class="grid-l" x1="0" x2="400" y1="100" y2="100"/>
+                <text x="4" y="20">3.50</text><text x="4" y="118">2.75</text>
+                <path class="ln" id="f-line" d=""/>
+                <g id="f-dots"></g>
+              </svg>
+            </div>
+            <ul class="hist" id="f-hist"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Preguntas</h2>
+          <p class="t-lead">Lo que conviene saber antes de usar Vacones con tus vacas.</p>
+          <a class="link" href="https://github.com/Vacones/Documentation-VC">Leer la documentación completa</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>¿Sustituye al veterinario?</h3><p>No. Te ayuda a seguir la condición de cada vaca, pero el diagnóstico lo sigue dando el veterinario.</p></div>
+          <div class="faq__item"><h3>¿Funciona con cualquier raza?</h3><p>Por ahora, con vacas Holstein, que es con las que se entrenó. En otras razas todavía no sabemos qué tan bien funciona.</p></div>
+          <div class="faq__item"><h3>¿Qué rango de BCS cubre?</h3><p>De 2.25 a 3.75, que es donde está la mayoría de las vacas lecheras. Donde mejor atina es entre 2.75 y 3.25; con vacas más llenas tiende a dar un poco menos.</p></div>
+          <div class="faq__item"><h3>¿Por qué tres fotos y no una?</h3><p>Porque una sola foto puede salir con mala luz o con un ángulo raro. Al promediar tres, el resultado es más confiable.</p></div>
+          <div class="faq__item"><h3>¿En qué teléfonos funciona?</h3><p>Ya funciona en Android y la versión para iPhone está en desarrollo. Necesitas internet, porque el cálculo se hace en la nube.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="equipo" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="team-h">El equipo de Vacones. <span class="muted">Estudiantes del Tec de Monterrey, campus Querétaro.</span></h2>
+          <p>Creamos Vacones en el curso de inteligencia artificial avanzada para la ciencia de datos, con el apoyo de Green Frontier. Los cinco integrantes firmamos el proyecto por igual.</p>
+        </div>
+        <div class="grid team team--3">
+        <article class="person-card span-4">
+          <figure><img src="assets/img/team-aron.webp" alt="Aron Cortez Villafuerte" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
+          <h3>Aron Cortez Villafuerte</h3>
+          <p>Equipo autor</p>
+          <div class="links"><a class="link" href="mailto:aroncov222@gmail.com">aroncov222@gmail.com</a><a class="link" href="https://www.linkedin.com/in/aron-cortez-villafuerte-b4534a3b2/">LinkedIn</a></div>
+        </article>
+        <article class="person-card span-4">
+          <figure><img src="assets/img/team-eduardo.webp" alt="José Eduardo Pérez Abundiz" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
+          <h3>José Eduardo Pérez Abundiz</h3>
+          <p>Equipo autor</p>
+          <div class="links"><a class="link" href="mailto:perezabundize@gmail.com">perezabundize@gmail.com</a><a class="link" href="https://www.linkedin.com/in/jos%C3%A9-eduardo-p%C3%A9rez-abundiz-0468962a8/">LinkedIn</a></div>
+        </article>
+        <article class="person-card span-4">
+          <figure><img src="assets/img/team-jacob.webp" alt="Jacob Espejel Guiza" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
+          <h3>Jacob Espejel Guiza</h3>
+          <p>Equipo autor</p>
+          <div class="links"><a class="link" href="mailto:espejelguizajacob@gmail.com">espejelguizajacob@gmail.com</a><a class="link" href="https://www.linkedin.com/in/jacob-espejel-guiza-888246364/">LinkedIn</a></div>
+        </article>
+        </div>
+      </div>
+      <div class="grid team team--2">
+        <article class="person-card span-6">
+          <figure><img src="assets/img/team-sebas.webp" alt="Sebastián Osorio Arteaga" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
+          <h3>Sebastián Osorio Arteaga</h3>
+          <p>Equipo autor</p>
+          <div class="links"><a class="link" href="mailto:sebastin.oso03@gmail.com">sebastin.oso03@gmail.com</a><a class="link" href="https://www.linkedin.com/in/sebastian-osorio-arteaga">LinkedIn</a></div>
+        </article>
+        <article class="person-card span-6">
+          <figure><img src="assets/img/team-ximena.webp" alt="Ximena Pérez Escalante" width="480" height="600" loading="lazy" data-source="client" data-subject="integrante del equipo"></figure>
+          <h3>Ximena Pérez Escalante</h3>
+          <p>Equipo autor</p>
+          <div class="links"><a class="link" href="mailto:xime.perez.escalante@gmail.com">xime.perez.escalante@gmail.com</a><a class="link" href="https://www.linkedin.com/in/ximena-p%C3%A9rez-escalante-a31207314">LinkedIn</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="contact-sec" id="contacto" aria-labelledby="contacto-h">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <p class="contact__label">Contacto</p>
+        <h2 id="contacto-h">Hablemos de Vacones</h2>
+        <p class="t-lead">¿Tienes un hato, una clínica veterinaria o un proyecto de investigación? Cuéntanos qué te interesa y te respondemos por correo.</p>
+        <div class="contact__team"><span class="contact__faces"><img src="assets/img/team-aron.webp" alt="Aron Cortez Villafuerte" width="48" height="48" loading="lazy"><img src="assets/img/team-eduardo.webp" alt="José Eduardo Pérez Abundiz" width="48" height="48" loading="lazy"><img src="assets/img/team-jacob.webp" alt="Jacob Espejel Guiza" width="48" height="48" loading="lazy"><img src="assets/img/team-sebas.webp" alt="Sebastián Osorio Arteaga" width="48" height="48" loading="lazy"><img src="assets/img/team-ximena.webp" alt="Ximena Pérez Escalante" width="48" height="48" loading="lazy"></span><span>Te responde el equipo<br><b>5 estudiantes del Tec de Monterrey</b></span></div>
+        <ul class="contact__links">
+          <li><a class="link" href="https://github.com/Vacones">Código en GitHub</a></li>
+          <li><a class="link" href="https://github.com/Vacones/Documentation-VC">Documentación del proyecto</a></li>
+        </ul>
+      </div>
+      <form class="cform" id="cform" action="mailto:aroncov222@gmail.com,perezabundize@gmail.com,espejelguizajacob@gmail.com,sebastin.oso03@gmail.com,xime.perez.escalante@gmail.com" method="post" enctype="text/plain" data-endpoint="" data-to="aroncov222@gmail.com,perezabundize@gmail.com,espejelguizajacob@gmail.com,sebastin.oso03@gmail.com,xime.perez.escalante@gmail.com" novalidate>
+        <fieldset class="cform__topics">
+          <legend>¿Qué te interesa?</legend>
+          <label class="ctopic"><input type="checkbox" name="interes" value="Probar la app"><span>Probar la app</span></label>
+          <label class="ctopic"><input type="checkbox" name="interes" value="Usarla en mi rancho"><span>Usarla en mi rancho</span></label>
+          <label class="ctopic"><input type="checkbox" name="interes" value="Colaborar o investigar"><span>Colaborar o investigar</span></label>
+          <label class="ctopic"><input type="checkbox" name="interes" value="Prensa o evento"><span>Prensa o evento</span></label>
+        </fieldset>
+        <div class="cform__row">
+          <div class="cfield"><input id="cf-name" name="nombre" type="text" autocomplete="name" placeholder=" " required aria-describedby="cf-name-err"><label for="cf-name">Nombre</label><p class="cfield__err" id="cf-name-err">Escribe tu nombre.</p></div>
+          <div class="cfield"><input id="cf-mail" name="correo" type="email" autocomplete="email" inputmode="email" placeholder=" " required aria-describedby="cf-mail-err"><label for="cf-mail">Correo</label><p class="cfield__err" id="cf-mail-err">Escribe un correo con @, como nombre@correo.com.</p></div>
+        </div>
+        <div class="cfield"><input id="cf-org" name="organizacion" type="text" autocomplete="organization" placeholder=" "><label for="cf-org">Rancho u organización (opcional)</label></div>
+        <div class="cfield"><textarea id="cf-msg" name="mensaje" rows="4" placeholder=" " required aria-describedby="cf-msg-err"></textarea><label for="cf-msg">Mensaje</label><p class="cfield__err" id="cf-msg-err">Cuéntanos en una o dos líneas qué necesitas.</p></div>
+        <button class="cform__send" type="submit" data-magnetic><span>Enviar mensaje</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        <p class="cform__note">Al enviar se abre tu correo con el mensaje listo para el equipo.</p>
+        <div class="cform__done" id="cform-done" role="status" hidden>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+          <div><b>Tu mensaje está listo</b><p>Se abrió tu correo con todo escrito. Solo presiona enviar y te respondemos pronto.</p><button type="button" class="link" id="cform-again">Escribir otro mensaje</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="vfoot" id="contact">
+  <div class="wrap vfoot__top">
+    <div class="vfoot__brand">
+      <a class="nav__logo" href="#top"><img src="assets/img/logo-light.png" alt="" width="52" height="48" loading="lazy">Vacones</a>
+      <p>BCS de vacas Holstein a partir de tres fotos.</p>
+    </div>
+    <div class="vfoot__col"><h3>Producto</h3><ul><li><a href="#bcs">Qué mide</a></li><li><a href="#demo">Demo</a></li><li><a href="#como">Cómo funciona</a></li></ul></div>
+    <div class="vfoot__col"><h3>Resultados</h3><ul><li><a href="#resultados">Cifras</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
+    <div class="vfoot__col"><h3>App</h3><ul><li><a href="#hato">Fichas</a></li><li><a href="https://github.com/Vacones/Android">Código Android</a></li></ul></div>
+    <div class="vfoot__col"><h3>Equipo</h3><ul><li><a href="#equipo">Integrantes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="https://github.com/Vacones/Documentation-VC">Documentación</a></li></ul></div>
+  </div>
+  <div class="wrap vfoot__legal"><span>&copy; 2026 Vacones · Tec de Monterrey y Green Frontier</span><a href="credits.html">Fotografías vía Wikimedia Commons</a></div>
+  <div class="vfoot__word" aria-hidden="true"><span>Vacones</span></div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+/* the BCS scale: a rear view of the pelvis whose outline follows the protocol (angular hooks and
+   sunken pins when thin, a flat, rounded line when fuller); the words come from Business Understanding 2.1 */
+(() => {
+  const range = document.getElementById('bcs-range'); if (!range) return;
+  const out = document.getElementById('bcs-out'), state = document.getElementById('bcs-state'), desc = document.getElementById('bcs-desc');
+  const words = {
+    '2.25': 'Sin almohadilla de grasa en los isquiones; se marcan las vértebras y las costillas cortas.',
+    '2.50': 'Los isquiones y los ganchos se ven angulares; la grasa apenas se siente.',
+    '2.75': 'Aparece relleno en los isquiones, pero los ganchos siguen angulares.',
+    '3.00': 'Los ganchos se ven más redondeados.',
+    '3.25': 'Se ven el ligamento sacro y el de la base de la cola.',
+    '3.50': 'Se ve el ligamento sacro; el de la cola apenas se distingue.',
+    '3.75': 'El ligamento sacro apenas se distingue y el de la cola ya no se ve.'
+  };
+  // the left half of the outline, as [x, y] for the thinnest (2.25) and fullest (3.75) cow: the hook
+  // point, the hollow before the sacrum, the sacrum, the hollow at the tail head, the tail head; then the
+  // thigh down to the cut. The right half mirrors it about x = 200.
+  const thin = [[34,52],[58,40],[104,86],[146,64],[178,98],[200,84],  [50,120],[70,200],[84,262]];
+  const full = [[22,74],[60,62],[104,68],[146,60],[178,66],[200,62],  [18,130],[34,210],[60,262]];
+  const lerp = (a, b, t) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]);
+  const draw = v => {
+    const t = (v - 2.25) / 1.5, k = 1 - t, p = lerp(thin, full, t);
+    const m = q => [400 - q[0], q[1]], f = q => q.join(' ');
+    const top = p.slice(0, 6), thigh = p.slice(6);
+    // angular when thin (straight runs), rounded when full (curves through the midpoints)
+    const seg = (a, b) => t < .5 ? ` L${f(b)}` : ` Q${f(a)} ${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2}`;
+    let d = `M${f(thigh[2])} Q${f(thigh[1])} ${f(thigh[0])} L${f(top[0])}`;
+    for (let i = 1; i < top.length; i++) d += seg(top[i - 1], top[i]);
+    const r = [...top].reverse().map(m);
+    for (let i = 1; i < r.length; i++) d += seg(r[i - 1], r[i]);
+    d += ` L${f(r.at(-1))} L${f(m(thigh[0]))} Q${f(m(thigh[1]))} ${f(m(thigh[2]))} Z`;
+    document.getElementById('rump-body').setAttribute('d', d);
+    // the thurl line from each hook down the thigh: a V when thin, a flat U when full
+    const tv = 120 + 20 * k;
+    document.getElementById('rump-thurl').setAttribute('d', `M${f(top[0])} Q${70 + 40 * k} ${tv} 150 ${132 - 8 * k} M${f(m(top[0]))} Q${330 - 40 * k} ${tv} 250 ${132 - 8 * k}`);
+    // the tail and the pin bones on each side of it: sharp knobs when thin, buried when full
+    document.getElementById('rump-tail').setAttribute('d', `M192 ${top[5][1] + 2} Q190 180 194 250 L206 250 Q210 180 208 ${top[5][1] + 2} Z`);
+    const py = 128, dip = 22 * k;
+    const pins = document.getElementById('rump-pins');
+    pins.setAttribute('d', `M160 ${py} q10 ${-dip - 4} 20 0 M220 ${py} q10 ${-dip - 4} 20 0`);
+    pins.style.opacity = 0.25 + 0.75 * k;
+    const lig = document.getElementById('rump-lig');
+    lig.setAttribute('d', `M${f(top[3])} L188 ${top[5][1] + 10} M${f(m(top[3]))} L212 ${top[5][1] + 10} M188 ${top[5][1] + 12} L170 ${py - 8} M212 ${top[5][1] + 12} L230 ${py - 8}`);
+    const sv = Math.round(v * 4) / 4;
+    lig.style.opacity = sv < 3.25 ? 0.25 : sv === 3.25 ? 1 : sv === 3.5 ? 0.6 : 0.15;
+    const key = (Math.round(v * 4) / 4).toFixed(2);
+    out.value = key; if (desc.textContent !== words[key]) desc.textContent = words[key];
+    v = sv;
+    state.textContent = v <= 2.75 ? 'Posible vaca flaca' : v >= 3.75 ? 'Condición alta' : 'Condición adecuada';
+    state.dataset.tone = v <= 2.75 ? 'low' : v >= 3.75 ? 'high' : 'ok';
+  };
+  range.addEventListener('input', () => draw(+range.value));
+  draw(+range.value);
+  window.vcDrawBCS = draw;
+})();
+
+/* the demo phone: three shots, the rump found, the result, saved to the cow's record */
+(() => {
+  const shoot = document.getElementById('dv-shoot'); if (!shoot) return;
+  const thumbs = [...document.querySelectorAll('#dv-thumbs span')], flash = document.getElementById('dv-flash');
+  const hint = document.getElementById('dv-hint'), box = document.getElementById('dv-box'), prog = document.getElementById('dv-prog');
+  const steps = [...document.querySelectorAll('#demo-steps li')], scr = s => document.querySelectorAll('.scr').forEach(e => e.classList.toggle('is-on', e.dataset.scr === s));
+  const saveBtn = document.getElementById('dv-save'), saved = document.getElementById('dv-saved');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pos = ['50% 12%', '50% 22%', '42% 16%'];
+  let n = 0;
+  const step = i => steps.forEach((li, k) => { li.classList.toggle('is-on', k === i); li.classList.toggle('is-done', k < i); });
+  const reset = () => {
+    n = 0; thumbs.forEach((t, i) => { t.classList.remove('has'); t.textContent = i + 1; });
+    box.classList.remove('on'); box.hidden = true; prog.hidden = true; prog.firstElementChild.style.width = '0';
+    hint.textContent = 'Encuadra la grupa completa desde atrás.'; shoot.disabled = false; shoot.textContent = 'Tomar foto 1 de 3';
+    saveBtn.hidden = false; saved.classList.remove('on'); scr('cam'); step(0);
+  };
+  shoot.addEventListener('click', () => {
+    if (n < 3) {
+      if (!still) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+      const im = new Image(); im.src = 'assets/img/rear-cow-560.webp'; im.alt = ''; im.style.objectPosition = pos[n];
+      thumbs[n].textContent = ''; thumbs[n].append(im); thumbs[n].classList.add('has'); window.vcMotion && vcMotion.flyThumb(im, document.querySelector('.cam'));; n++;
+      shoot.textContent = n < 3 ? `Tomar foto ${n + 1} de 3` : 'Analizar';
+      if (n === 3) hint.textContent = 'Tres fotos listas. Pulsa Analizar.';
+      return;
+    }
+    shoot.disabled = true; step(1); prog.hidden = false; hint.textContent = 'Buscando la grupa…';
+    const bar = prog.firstElementChild, wait = still ? 0 : 1;
+    setTimeout(() => { bar.style.width = '45%'; box.hidden = false; requestAnimationFrame(() => box.classList.add('on')); hint.textContent = 'Grupa encontrada en 3 de 3 fotos.'; }, 400 * wait);
+    setTimeout(() => { bar.style.width = '85%'; hint.textContent = 'Calculando el BCS…'; }, 1300 * wait);
+    setTimeout(() => { bar.style.width = '100%'; }, 1900 * wait);
+    setTimeout(() => { scr('res'); step(2); window.vcMotion && vcMotion.countResult(document.querySelector('.res .val'), document.querySelector('.res .bar i')); }, 2300 * wait);
+  });
+  saveBtn.addEventListener('click', () => { saveBtn.hidden = true; saved.classList.add('on'); steps[2].classList.add('is-done'); });
+  document.getElementById('dv-again').addEventListener('click', reset);
+})();
+
+/* the herd window: a tap on a cow opens its record */
+(() => {
+  const list = document.getElementById('herd'); if (!list) return;
+  const cows = {
+    1187: { name: 'Lucera', corral: 2, lac: 'Primer tercio · 41 días', hist: [3.25, 3.25, 3.00, 3.00, 2.75], dates: ['3 oct', '17 oct', '31 oct', '14 nov', '28 nov'] },
+    2031: { name: 'Canela', corral: 1, lac: 'Segundo tercio · 142 días', hist: [3.00, 3.00, 3.25, 3.25, 3.25], dates: ['3 oct', '17 oct', '31 oct', '14 nov', '28 nov'] },
+    1456: { name: 'Morita', corral: 3, lac: 'Segundo tercio · 118 días', hist: [3.00, 2.75, 3.00, 3.00, 3.00], dates: ['2 oct', '16 oct', '30 oct', '13 nov', '27 nov'] },
+    1702: { name: 'Paloma', corral: 1, lac: 'Tercer tercio · 236 días', hist: [3.25, 3.25, 3.50, 3.50, 3.50], dates: ['2 oct', '16 oct', '30 oct', '13 nov', '27 nov'] },
+    1320: { name: 'Estrella', corral: 4, lac: 'Segundo tercio · 160 días', hist: [3.00, 3.25, 3.25, 3.00, 3.25], dates: ['1 oct', '15 oct', '29 oct', '12 nov', '26 nov'] },
+    1999: { name: 'Nube', corral: 2, lac: 'Sin lactancia activa', hist: [], dates: [] },
+    1588: { name: 'Pinta', corral: 3, lac: 'Primer tercio · 22 días', hist: [3.00, 3.00, 2.75, 2.75, 2.50], dates: ['30 sep', '14 oct', '28 oct', '11 nov', '25 nov'] },
+    2210: { name: 'Brisa', corral: 4, lac: 'Tercer tercio · 251 días', hist: [3.00, 3.00, 3.00, 3.25, 3.00], dates: ['29 sep', '13 oct', '27 oct', '10 nov', '24 nov'] }
+  };
+  const y = v => 100 - (v - 2.75) / 0.75 * 75;
+  const open = id => {
+    const c = cows[id], last = c.hist.at(-1);
+    document.getElementById('f-name').textContent = `#${id} · ${c.name}`;
+    document.getElementById('f-sub').textContent = `Holstein Friesian · Corral ${c.corral}`;
+    document.getElementById('f-bcs').textContent = last ? last.toFixed(2) : '—';
+    document.getElementById('f-alert').classList.toggle('on', !!last && last <= 2.75);
+    document.getElementById('f-lac').textContent = c.lac;
+    document.getElementById('f-n').textContent = c.hist.length ? `${c.hist.length} guardados` : 'Ninguno';
+    document.getElementById('f-date').textContent = c.dates.length ? `${c.dates.at(-1)} 2026` : '—';
+    const pts = c.hist.map((v, i) => [20 + i * 90, y(v)]);
+    document.getElementById('f-line').setAttribute('d', pts.length ? 'M' + pts.map(p => p.join(' ')).join(' L') : '');
+    window.vcMotion && vcMotion.drawLine(document.getElementById('f-line'));
+    document.getElementById('f-dots').innerHTML = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('');
+    document.getElementById('f-hist').innerHTML = c.hist.length
+      ? c.hist.map((v, i) => [v, c.dates[i]]).reverse().slice(0, 2).map(([v, d]) => `<li><b>${v.toFixed(2)}</b><span>${d} 2026</span></li>`).join('')
+      : '<li><span>Todavía no hay análisis guardados para esta vaca.</span></li>';
+    list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cow === String(id))));
+  };
+  list.addEventListener('click', e => { const b = e.target.closest('button[data-cow]'); if (b) open(b.dataset.cow); });
+  open(1187);
+})();
+</script>
+<script>
+/* the contact form: checked on submit, then sent to the form service when data-endpoint holds one
+   (Formspree, FormSubmit...), else opened in the visitor's mail app addressed to the whole team */
+(() => {
+  const form = document.getElementById('cform'); if (!form) return;
+  const done = document.getElementById('cform-done');
+  const fields = [...form.querySelectorAll('.cfield')].filter((f) => f.querySelector('[required]'));
+  const valid = (el) => el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.value.trim().length > 1;
+  const check = (f) => { const el = f.querySelector('input, textarea'); const ok = valid(el); f.classList.toggle('is-bad', !ok); el.setAttribute('aria-invalid', String(!ok)); return ok; };
+  fields.forEach((f) => f.querySelector('input, textarea').addEventListener('input', () => { if (f.classList.contains('is-bad')) check(f); }));
+  const show = () => {
+    done.hidden = false; requestAnimationFrame(() => done.classList.add('is-on'));
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from(done.querySelector('div'), { y: 16, autoAlpha: 0, duration: 0.6, delay: 0.3, ease: 'power3.out' });
+    done.querySelector('button').focus({ preventScroll: true });
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = fields.filter((f) => !check(f));
+    if (bad.length) { bad[0].querySelector('input, textarea').focus(); return; }
+    const d = new FormData(form);
+    const topics = d.getAll('interes');
+    const name = d.get('nombre').trim(), mail = d.get('correo').trim(), org = (d.get('organizacion') || '').trim(), msg = d.get('mensaje').trim();
+    const endpoint = form.dataset.endpoint;
+    if (endpoint) {
+      const btn = form.querySelector('.cform__send span'); btn.textContent = 'Enviando…';
+      try {
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: name, correo: mail, organizacion: org, interes: topics.join(', '), mensaje: msg }) });
+        if (!r.ok) throw new Error(r.status);
+        done.querySelector('b').textContent = 'Mensaje enviado';
+        done.querySelector('p').textContent = 'Gracias. El equipo te responde a ' + mail + '.';
+        show();
+      } catch { btn.textContent = 'No se pudo enviar. Intenta de nuevo'; }
+      return;
+    }
+    const subject = 'Vacones · ' + (topics.length ? topics.join(', ') : 'Contacto') + ' · ' + name;
+    const body = [msg, '', '—', 'Nombre: ' + name, 'Correo: ' + mail, org ? 'Rancho u organización: ' + org : '', topics.length ? 'Le interesa: ' + topics.join(', ') : ''].filter((l, i) => l || i < 3).join('\n');
+    window.location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    setTimeout(show, 400);
+  });
+  document.getElementById('cform-again').addEventListener('click', () => {
+    form.reset(); done.classList.remove('is-on'); done.hidden = true;
+    form.querySelector('.cform__send span').textContent = 'Enviar mensaje';
+    form.querySelector('input[type="checkbox"]').focus();
+  });
+})();
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/vacones-motion.js?v=5"></script>
+</body>
+</html>
