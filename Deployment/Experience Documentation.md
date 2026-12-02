@@ -180,7 +180,23 @@ Cada integrante describe las fases y tareas en las que participó, qué aprendi�
 
 ## Sebastian Osorio Arteaga
 
-*\[Reflexión individual pendiente.\]*
+En Business Understanding creo fue el documento en donde todos colaboramos en todas las partes, pero más en especifico, hice el plan del proyecto, la evaluación inicial de herramientas y técnicas, el One Page y el Memorandum of understanding. El MoU es un resumen de Business Understanding que le entregamos a Aurelio, nuestro socio formador, y que él firmó. Lo que no vi en ese momento fue que el plan solo cubría las dos primeras fases de CRISP-DM. Sin una vista completa del proyecto, las fases siguientes se planearon sobre la marcha.
+
+Fui a todas las visitas al CAETEC. En la primera aprendí lo difícil que es tomar fotos útiles en un corral: las vacas se mueven, la luz cambia y, si no se anota el arete en el momento, después no hay forma de saber qué vaca es. A la segunda fuimos con más orden, y de ella salió el dataset, que mas adelante en la fase de Data Preparation escribí el documento de Dataset_nuevas, donde se describe ese conjunto de fotos.
+
+En Modeling primero tomamos como referencia una constante que predice 3.00 para todas las vacas. Después hicimos un modelo de clasificación con ResNet18 sobre la foto completa. Luego recortamos la grupa con YOLO y probamos tres líneas en paralelo con EfficientNet-B0: clasificación, regresión y clasificación ordinal. Con lo que aprendimos de ellas llegamos a los modelos con DINOv2 y, al final, al modelo final, DINOv2 con regresión ridge, en esta fase o procedimiento aprendí que es bueno llevar ese orden: empezar por lo más simple y agregar complejidad poco a poco, porque así se entiende qué aporta cada cambio y observas como puedes ir mejorando los modelos que estés haciendo
+
+De las tres líneas con cajas, yo trabajé la de regresión: YOLO26n localiza la grupa y EfficientNet-B0 estima el BCS como un valor continuo. Lo programé, escribí sus cuatro documentos y lo evalué. El detector localizaba la grupa casi sin errores y el error en validación era de 0.23, así que pensé que el modelo funcionaba. En la prueba con 10 vacas nuevas, el error del sistema completo subió a 0.58 por foto, contra 0.27 de la constante 3.00. Ahí aprendí que un buen detector y una pérdida que baja no dicen si el BCS es correcto, y que una partición de 10 vacas puede engañar. Después, en Evaluate Results, el mismo enfoque medido con validación cruzada por vaca sí superó a la constante (0.282 contra 0.318). La misma idea llevó a dos conclusiones distintas según cómo se midió, y por eso creo que el protocolo de evaluación importa tanto como el modelo.
+
+En la fase de Evaluation escribí Review Process, pero antes de escribirlo le pedí retroalimentación al equipo sobre qué salió bien, qué salió mal y qué se pudo mejorar en cada fase, y con eso armé el documento. Para la aplicación hice las historias de usuario y la matriz de trazabilidad de requisitos (RTM) a partir del diseño que habían creado mis compañeros. Tuve que analizar cómo queriamos que funcionara cada parte de la aplicación para definir qué funcionalidades específicas teníamos que agregar. 
+
+En la fase de Deployment escribí los dos reportes finales, el técnico y el del socio formador, y el equipo los revisó. 
+
+El 28 de noviembre volví al CAETEC a probar la aplicación con vacas del rancho.
+
+También estuve a cargo de revisar la documentación durante todo el proyecto. Cada vez que terminábamos una fase, revisaba sus documentos. Muchas veces, en la fase actual cambiábamos el enfoque o tomábamos una decisión que había que mencionar en los documentos anteriores. Entonces actualizaba tanto los documentos de la fase actual como los de las fases anteriores, para que fueran consistentes entre sí y tuvieran la información nueva.
+
+Si empezara otra vez, haría varias cosas distintas, para empezar haría un plan que cubriera las seis fases desde la primera semana, aunque las últimas fueran aproximadas siento que da una big picture del proyecto importante para tomar en cuenta, también antes de la primera visita definiría el protocolo de captura o, por lo menos, lo ensayaría: aunque no tuviéramos las vacas de frente, un ensayo que simulara la captura nos habría preparado mejor, igualmente probaría un enfoque que nos sugirió Aurelio Guevara-Escobar, el socio formador: construir la aplicación desde el inicio y pedirle al personal del CAETEC que la descargara y la usara al calificar a las vacas, para entrenar el modelo con sus fotos y sus calificaciones. Con unas 5 capturas al día durante las 8 o 9 semanas que trabajamos, habríamos juntado entre 280 y 315 capturas. No sé si habría sido factible con el tiempo que teníamos, pero valdría la pena intentar este approach si alguien hace uno parecido.
 
 ## Ximena Pérez Escalante
 
