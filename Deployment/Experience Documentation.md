@@ -226,10 +226,15 @@ Del trabajo en equipo aprendí que avanzar en paralelo rinde más cuando todos c
 
 Si empezara otra vez, fijaría desde la primera semana cómo íbamos a medir, por vaca y contra la constante 3.00, y llevaría a la primera visita una hoja para anotar el arete de cada vaca junto a sus fotos. Ahora parece obvio. En ese momento no lo era. Me llevo un modelo que funciona mejor de lo que esperaba al inicio y la costumbre de preguntar primero por los datos y por la forma de medir antes de pensar en la arquitectura.
 
-<img src="media/Experience Documentation/Act-Aron/Acts1" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
-<img src="media/Experience Documentation/Act-Aron/Act2" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
-<img src="media/Experience Documentation/Act-Aron/Acts3" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
-<img src="media/Experience Documentation/Act-Aron/Acts4" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
+**Evidencias del plan de trabajo**
+
+<img src="media/Experience%20Documentation/Act-Aron/Acts1.png" alt="Actividades de comprensión del negocio">
+
+<img src="media/Experience%20Documentation/Act-Aron/Act2.png" alt="Actividades de recolección, exploración y limpieza de datos">
+
+<img src="media/Experience%20Documentation/Act-Aron/Acts3.png" alt="Actividades de desarrollo y evaluación del modelo ordinal">
+
+<img src="media/Experience%20Documentation/Act-Aron/Acts4.png" alt="Actividades de gestión de cuentas en Android">
 
 ## Jose Eduardo Perez Abundiz
 
