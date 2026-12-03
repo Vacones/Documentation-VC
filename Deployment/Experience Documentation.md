@@ -200,7 +200,35 @@ Si empezara otra vez, haría varias cosas distintas, para empezar haría un plan
 
 ## Ximena Pérez Escalante
 
-*\[Reflexión individual pendiente.\]*
+_Business Understanding_
+
+Trabajo colaborativo con todo el equipo para establecer los objetivos del negocio, criterios de éxito, etc. Redactar los documentos de manera colaborativa también.
+
+_Data Understanding_
+
+Ir por segunda vez al CAETEC para una nueva recolección de fotos
+
+Data Quality Report
+
+_Data Preparation_
+
+Encargada de la parte de investigar cómo usar Roboflow para después guiar al equipo, realizar la exportación de las imágenes anotadas, anonimizar las fotos en las que salían personas y el reformatted data.
+
+_Modeling_
+
+Test Design del modelo con cajas, verificar documentación del modelo yolo con regresión, test design del modelo yolo con clasificación ordinal.
+
+_Evaluation_
+
+List of Possible Actions y Decision
+
+_Deployment_
+
+Deployment Plan, Diagrama de Paquetes iOS, ajustar el diseño inicial de stitch de la app, HU de iOS: 2,3,7,8,9,10. Ir al CAETEC por tercera vez para validar la app.
+
+A lo largo del proyecto documenté las reuniones que se tuvieron con el SF.
+
+Lo que haría diferente sería tener roles desde el inicio, ya que en este proyecto a pesar de tener la disciplina de sexto semestre, eso nos hizo querer llevar todo un poco menos estricto, pero eso pudo haber hecho las cosas un poco más sencillas. De igual manera hubiera mejorado las reuniones con el SF, para que fueran un poco más claras sobre nuestro avance, costo y valor total por etapa.
 
 ## Aron Cortez Villafuerte
 
