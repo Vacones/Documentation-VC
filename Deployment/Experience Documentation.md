@@ -248,6 +248,17 @@ Si volviera a empezar el proyecto, me gustaría que desde el principio definiér
 
 Me quedo con la satisfacción de haber formado parte de Vacones y de haber visto cómo una idea fue tomando forma hasta convertirse en una herramienta. Aprendí sobre inteligencia artificial y desarrollo de software. También aprendí a enfrentar algo que me daba incomodidad, a trabajar con mi equipo y a escuchar la retroalimentación para ir mejorando lo que hacíamos.
 
+
+**Evidencias del plan de trabajo**
+
+![Actividades de comprensión del negocio y los datos](media/Experience%20Documentation/evidencias-eduardo/plan-trabajo-01.png)
+
+![Actividades de preparación de datos y selección del modelo sin cajas](media/Experience%20Documentation/evidencias-eduardo/plan-trabajo-02.png)
+
+![Actividades de modelado, evaluación y aplicación iOS](media/Experience%20Documentation/evidencias-eduardo/plan-trabajo-03.png)
+
+![Actividades de desarrollo de la aplicación iOS](media/Experience%20Documentation/evidencias-eduardo/plan-trabajo-04.png)
+
 # Referencias
 
 \[1\] Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C. y Wirth, R. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS Inc.
