@@ -31,20 +31,19 @@
 ## Índice
 
 - **[1. Resumen ejecutivo](#1-resumen-ejecutivo)**
-- **[2. Reportes del proyecto y su audiencia](#2-reportes-del-proyecto-y-su-audiencia)**
-- **[3. Objetivos y criterios de éxito](#3-objetivos-y-criterios-de-éxito)**
-- **[4. Nivel de logro de los objetivos de minería de datos](#4-nivel-de-logro-de-los-objetivos-de-minería-de-datos)**
-  - [4.1 Protocolo de evaluación](#41-protocolo-de-evaluación)
-  - [4.2 Resultado frente a los criterios](#42-resultado-frente-a-los-criterios)
-  - [4.3 Comparación de los modelos](#43-comparación-de-los-modelos)
-  - [4.4 Validez de los resultados](#44-validez-de-los-resultados)
-  - [4.5 Comportamiento del modelo final](#45-comportamiento-del-modelo-final)
-- **[5. Descripción del proceso](#5-descripción-del-proceso)**
-- **[6. Explicación del modelo final](#6-explicación-del-modelo-final)**
-- **[7. Recursos y costos](#7-recursos-y-costos)**
-- **[8. Plan de implementación](#8-plan-de-implementación)**
-- **[9. Lecciones aprendidas](#9-lecciones-aprendidas)**
-- **[10. Recomendaciones de trabajo futuro](#10-recomendaciones-de-trabajo-futuro)**
+- **[2. Objetivos y criterios de éxito](#2-objetivos-y-criterios-de-éxito)**
+- **[3. Nivel de logro de los objetivos de minería de datos](#3-nivel-de-logro-de-los-objetivos-de-minería-de-datos)**
+  - [3.1 Protocolo de evaluación](#31-protocolo-de-evaluación)
+  - [3.2 Resultado frente a los criterios](#32-resultado-frente-a-los-criterios)
+  - [3.3 Comparación de los modelos](#33-comparación-de-los-modelos)
+  - [3.4 Validez de los resultados](#34-validez-de-los-resultados)
+  - [3.5 Comportamiento del modelo final](#35-comportamiento-del-modelo-final)
+- **[4. Descripción del proceso](#4-descripción-del-proceso)**
+- **[5. Explicación del modelo final](#5-explicación-del-modelo-final)**
+- **[6. Recursos y costos](#6-recursos-y-costos)**
+- **[7. Plan de implementación](#7-plan-de-implementación)**
+- **[8. Lecciones aprendidas](#8-lecciones-aprendidas)**
+- **[9. Recomendaciones de trabajo futuro](#9-recomendaciones-de-trabajo-futuro)**
 - **[Referencias](#referencias)**
 
 ---
@@ -71,29 +70,7 @@ Es el mejor de los seis enfoques en todas las métricas cuando se miden con el m
 
 El objetivo de minería de datos se cumple. El objetivo de negocio también se cumple dentro del alcance acordado: están el modelo, la aplicación, el dataset y la documentación. Las preguntas de negocio sobre producción y ganancias quedan fuera, porque no hubo datos de producción por vaca. La principal limitación es que toda la evidencia viene de las mismas 66 vacas, de un solo hato y de una sola visita.
 
-# 2. Reportes del proyecto y su audiencia
-
-El proyecto tiene dos audiencias con necesidades distintas. Por eso se identificaron estos reportes:
-
-| Reporte | Audiencia | Propósito | Contenido |
-|----|----|----|----|
-| *Reporte final — Técnico* (este documento) | Profesores del curso | Mostrar cómo se cumplieron los objetivos de negocio y de minería de datos, con la evidencia y el método | Protocolo de evaluación, métricas completas, validez, explicación del modelo, proceso por fase, recursos, implementación y trabajo futuro |
-| [*Reporte final — Socio Formador*](Reporte%20final%20%E2%80%94%20Socio%20Formador.md) | Socio formador (zootecnista, con nociones de aprendizaje automático) | Decir si se cumplió lo acordado y cómo se usa el sistema | Criterios del MoU, las cuatro cifras principales explicadas en términos del rancho, dónde funciona el modelo, uso de la aplicación y recomendaciones |
-| Documentación CRISP-DM por fase | Profesores y equipo | Registrar cada tarea de la metodología | Los documentos de las carpetas `Business Understanding/` a `Deployment/` |
-| [`README.md`](../README.md) | Cualquier lector del repositorio | Índice de la documentación | Liga a cada documento, ordenados por fase |
-| Repositorio `Vacones/Modelos_BCS` | Profesores y quien mantenga el modelo | Reproducir los resultados | Código de cada modelo y de la comparación con un mismo protocolo |
-
-**Criterios para elegir los hallazgos.** Este reporte incluye los hallazgos que sostienen o limitan la conclusión sobre los objetivos:
-
-- el resultado frente a cada criterio;
-- la comparación justa entre modelos;
-- la evidencia de que el resultado no es optimista;
-- el comportamiento por nivel de BCS;
-- las decisiones que cambiaron el plan.
-
-Las cifras de los documentos de Modeling no se repiten, porque cada modelo usó un protocolo distinto y no se pueden comparar entre sí. La comparación se toma de *Evaluate Results*, que midió todos los modelos de la misma forma. El reporte del socio formador conserva solo los criterios del MoU, el MAE, la alerta de vaca delgada y la gráfica de valor predicho contra valor real. Esas cifras responden directamente a lo acordado y se pueden explicar sin términos técnicos.
-
-# 3. Objetivos y criterios de éxito
+# 2. Objetivos y criterios de éxito
 
 **Objetivo de negocio.** Estimar el BCS de vacas Holstein (*Business Understanding*, `Business Understanding/Business Understanding.md`, sección 3.1) con fotos traseras de iPhone, e integrarlo en un prototipo de aplicación que asocie cada estimación con el Cow ID. La aplicación es una herramienta de apoyo y no sustituye la valoración veterinaria (*Memorandum of understanding*, `Business Understanding/Memorandum of understanding.md`, secciones 3 y 4). El MoU compromete cuatro entregables:
 
@@ -115,9 +92,9 @@ Las cifras de los documentos de Modeling no se repiten, porque cada modelo usó 
 
 **Comprobación adicional.** Al revisar los criterios, el equipo encontró que la constante 3.00 los cumple sin usar la imagen: 89 % dentro de ±0.50 y 59 % dentro de ±0.25. Esto pasa porque casi todas las vacas del CAETEC están entre 2.50 y 3.50. Por eso se agregó una comprobación que no forma parte de los criterios del MoU: el MAE por vaca del modelo debe ser menor que el de la constante, con un intervalo de confianza del 95 % que lo confirme (*Evaluate Results*, sección 2).
 
-# 4. Nivel de logro de los objetivos de minería de datos
+# 3. Nivel de logro de los objetivos de minería de datos
 
-## 4.1 Protocolo de evaluación
+## 3.1 Protocolo de evaluación
 
 Todos los modelos se midieron con el mismo esquema de validación cruzada agrupada por vaca, sobre las 66 vacas y 331 fotos del dataset aprobado para los enfoques con cajas (*Evaluate Results*, sección 3, "Cómo comparamos los modelos"):
 
@@ -128,7 +105,7 @@ Todos los modelos se midieron con el mismo esquema de validación cruzada agrupa
 
 Se dejó de usar la partición fija 46/10/10 por dos razones. Con 10 vacas, una sola vaca mueve el acierto 10 puntos. Además, las vacas de prueba ya se habían consultado durante el desarrollo de los primeros modelos.
 
-## 4.2 Resultado frente a los criterios
+## 3.2 Resultado frente a los criterios
 
 | Criterio | Meta | Constante 3.00 | Modelo final (sistema completo) | Cumple |
 |----|----|----|----|----|
@@ -140,7 +117,7 @@ Se dejó de usar la partición fija 46/10/10 por dos razones. Con 10 vacas, una 
 
 El sistema completo se mide con el detector buscando la grupa en cada foto, no con las cajas anotadas, porque así funcionará en la aplicación. El modelo cumple los dos criterios del MoU con un margen de 23 y 36 puntos porcentuales, y supera a la constante con un MAE 38 % menor.
 
-## 4.3 Comparación de los modelos
+## 3.3 Comparación de los modelos
 
 La Tabla 2 resume la comparación de *Evaluate Results*, Tabla 2. Los modelos están ordenados de menor a mayor MAE.
 
@@ -174,7 +151,7 @@ Tampoco mejoraron al modelo final las variantes probadas con el mismo protocolo 
 
 *Figura 1. RMSE por vaca de cada modelo. El punto es el promedio de las 10 repeticiones y la línea va de la repetición con menor RMSE a la de mayor. La línea punteada es la referencia de 0.25 (Evaluate Results, Figura 1).*
 
-## 4.4 Validez de los resultados
+## 3.4 Validez de los resultados
 
 Con 66 vacas, el riesgo principal es reportar un error optimista. Pasa cuando la configuración se elige con las mismas vacas con que después se reporta el error \[4\]. Se hicieron cuatro comprobaciones (*Evaluate Results*, sección 3, "Resultado frente a los criterios" y "Validez de los resultados"):
 
@@ -187,7 +164,7 @@ Con 66 vacas, el riesgo principal es reportar un error optimista. Pasa cuando la
 
 *Figura 2. Error con el que se eligió cada modelo contra su error en vacas que no se usaron para elegirlo. La línea punteada es la constante 3.00 (Evaluate Results, Figura 2).*
 
-## 4.5 Comportamiento del modelo final
+## 3.5 Comportamiento del modelo final
 
 <img src="../Evaluation/media/Evaluate%20Results/media/image5.png" style="width:4.70254in;height:4.37822in" />
 
@@ -215,7 +192,7 @@ Con cajas anotadas, las cifras son 79 %, 83 % y 0.81.
 
 **Conclusión sobre el objetivo de minería de datos.** Se cumple. El modelo estima el BCS como valor continuo, lo redondea a 0.25 y cumple los dos criterios con margen. También supera a la constante con un intervalo que no la incluye y se sostiene en la selección anidada. El modelo no debe usarse fuera del rango de 2.25 a 3.75, y en 3.50 o más es menos preciso.
 
-# 5. Descripción del proceso
+# 4. Descripción del proceso
 
 **Business Understanding.** Se definieron el objetivo, las diez preguntas de negocio, los criterios de éxito acordados con el socio formador, el inventario de recursos, las condiciones óptimas de captura y el objetivo de minería de datos. La fase fijó desde el inicio que el sistema es de apoyo y no sustituye al veterinario. Su principal debilidad fue que el plan de trabajo solo cubría Business Understanding y Data Understanding (*Review Process*, sección 2.1).
 
@@ -260,15 +237,15 @@ Para los enfoques con cajas se anotaron las clases vaca (*cow*) y grupa (*ass*) 
 
 Después del modelo sin cajas, el equipo desarrolló en paralelo las tres líneas con cajas. El candidato DINOv2 + LDL se hizo al mismo tiempo que el modelo ordinal.
 
-**Evaluation.** Se volvieron a medir los seis modelos con el mismo protocolo (sección 4.1), se revisó el proceso y se evaluaron seis acciones posibles (*Determine Next Steps*, `Evaluation/Determine Next Steps.md`, sección 1). Se eligió la acción 1, aprobar la versión 1.0 y pasar a Deployment, por tres razones:
+**Evaluation.** Se volvieron a medir los seis modelos con el mismo protocolo (sección 3.1), se revisó el proceso y se evaluaron seis acciones posibles (*Determine Next Steps*, `Evaluation/Determine Next Steps.md`, sección 1). Se eligió la acción 1, aprobar la versión 1.0 y pasar a Deployment, por tres razones:
 
 - era la única que ya cumplía los criterios;
 - las acciones 2 a 4 ya se habían probado sin mejora;
 - ampliar el dataset no era viable antes del fin del semestre.
 
-**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 8). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1). El sábado 28 de noviembre de 2026 el equipo visitó el CAETEC y usó la aplicación con vacas del hato; la aplicación funcionó como se esperaba. Una de las vacas fotografiadas estaba en el dataset del proyecto. La Dra. Guadalupe López Rendón, del CAETEC, comentó que esa vaca se había enfermado y había bajado de condición corporal, aunque no conocía su BCS exacto. La aplicación le dio un BCS menor que el que tenía registrado en el dataset. Es un solo caso y sin una calificación de referencia, así que no mide el error del modelo, pero el cambio va en la misma dirección que lo que observó la Dra. López Rendón.
+**Deployment.** El modelo se integró en un servicio de inferencia en la nube, consumido por las aplicaciones para iOS y Android (sección 7). El modelo final se probó con la aplicación en las 8 vacas sin BCS veterinario que calificó el agrónomo que apoyó al equipo, y que no se usaron para entrenar ni evaluar. En varias de ellas la aplicación dio el mismo BCS. No se registraron cifras, así que es una comprobación inicial y no una medición del error (*Review Process*, sección 6.1). El sábado 28 de noviembre de 2026 el equipo visitó el CAETEC y usó la aplicación con vacas del hato; la aplicación funcionó como se esperaba. Una de las vacas fotografiadas estaba en el dataset del proyecto. La Dra. Guadalupe López Rendón, del CAETEC, comentó que esa vaca se había enfermado y había bajado de condición corporal, aunque no conocía su BCS exacto. La aplicación le dio un BCS menor que el que tenía registrado en el dataset. Es un solo caso y sin una calificación de referencia, así que no mide el error del modelo, pero el cambio va en la misma dirección que lo que observó la Dra. López Rendón.
 
-# 6. Explicación del modelo final
+# 5. Explicación del modelo final
 
 El modelo final está descrito en *02. Descripción del modelo final BCS* (`Modeling/Modelo Dinov2 + Ridge/02. Descripción del modelo final BCS.md`) y aprobado en *Evaluate Results*, sección 4. Cada foto pasa por cuatro pasos, y después la vaca recibe un solo valor:
 
@@ -276,13 +253,13 @@ El modelo final está descrito en *02. Descripción del modelo final BCS* (`Mode
 2. **Recorte.** La caja de la grupa se recorta con 10 % de margen por lado, respetando la orientación EXIF. Se lleva a 224 × 224 con la normalización de ImageNet.
 3. **Extracción de características.** DINOv2 ViT-S/14 congelado, con los pesos oficiales, convierte el recorte en 768 valores: el token CLS de 384 valores concatenado con el promedio de los parches. Esto se hace para el recorte y su reflejo horizontal, y se promedian los dos vectores.
 4. **Regresión.** Las características se estandarizan con la media y la desviación del entrenamiento, y una regresión ridge con α = 100 da un BCS continuo por foto.
-5. **Predicción por vaca.** Se promedian las fotos de la vaca y se aplica la calibración lineal: BCS = 1.2027 × promedio − 0.6043. El resultado se redondea a 0.25. La configuración aprobada lo acompaña de un rango de ±0.25, que la versión actual de la aplicación todavía no muestra (sección 8). La alerta de vaca delgada se activa si el valor calibrado es de 2.90 o menos.
+5. **Predicción por vaca.** Se promedian las fotos de la vaca y se aplica la calibración lineal: BCS = 1.2027 × promedio − 0.6043. El resultado se redondea a 0.25. La configuración aprobada lo acompaña de un rango de ±0.25, que la versión actual de la aplicación todavía no muestra (sección 7). La alerta de vaca delgada se activa si el valor calibrado es de 2.90 o menos.
 
 **Por qué esta técnica.** Con 66 vacas y 331 fotos, cualquier modelo con muchos parámetros entrenables se sobreajusta. DINOv2 se entrenó sin etiquetas sobre millones de imágenes y se usa congelado, así que no aprende nada de nuestras vacas. Solo la regresión ridge se ajusta, con un único hiperparámetro. α = 100 fue el valor que eligió con más frecuencia la validación cruzada interna de cada pliegue. La calibración corrige en parte la tendencia de ridge a acercar los extremos al centro.
 
 **Reproducibilidad y costo de cómputo.** El modelo quedó congelado en `Vacones/Modelos_BCS` con su configuración y las huellas SHA-256 de cada archivo. El servicio de inferencia se niega a arrancar si alguna huella no coincide. La extracción de características con reflejo horizontal tarda cerca de 0.12 s por foto en CPU, así que el modelo no necesita GPU (*Determine Next Steps*, sección 1).
 
-# 7. Recursos y costos
+# 6. Recursos y costos
 
 Los costos se presentan por tipo de recurso. Los recursos planeados están en *Business Understanding*, secciones 5 y 9.
 
@@ -295,15 +272,25 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 | Software y cómputo | Python, Google Colab y Kaggle, PyTorch, TensorFlow/Keras, timm, scikit-learn, Ultralytics y Roboflow para el modelado; Kotlin y Swift para las aplicaciones; Node.js, Express, PostgreSQL y FastAPI para el backend y el servicio de inferencia. |
 | Nube | Railway, en su capa gratuita (backend, PostgreSQL y bucket compatible con S3 para pesos y fotos), y el microservicio de inferencia en AWS Lambda, con su imagen en Amazon ECR, dentro de AWS Academy Learner Lab, sin gasto en dinero. |
 
-> **Nota:** las horas de trabajo planeadas y reales por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo (enlazado en el [`README.md`](../README.md)).
+| Etapa | Horas planeadas | Horas invertidas |
+|----|--:|--:|
+| Business Understanding | 31.8 | 26.7 |
+| Data Understanding | 38.0 | 8.4 |
+| Data Preparation | 28.5 | 17.6 |
+| Modeling | 75.6 | 50.2 |
+| Evaluation | 7.4 | 6.7 |
+| Deployment | 8.9 | 7.8 |
+| Aplicación (backend, Android e iOS) | 107.4 | 102.9 |
+| Big Data (reto de datos del curso) | 31.7 | 13.2 |
+| **Total** | **329.3** | **233.3** |
 
-# 8. Plan de implementación
+# 7. Plan de implementación
 
 **Arquitectura.** El sistema tiene cuatro piezas:
 
 1. **Aplicaciones móviles** para iOS (Swift) y Android (Kotlin). El usuario entra a su rancho, elige la vaca, toma tres fotos traseras con la cámara desde la aplicación y consulta el historial.
 2. **Backend** en Node.js con Express y PostgreSQL, desplegado en Railway. Maneja usuarios, ranchos, corrales, vacas, lactancias, análisis y evaluaciones. Recibe las tres fotos JPEG de cada análisis y llama al servicio de inferencia. Las aplicaciones solo se comunican con el backend.
-3. **Servicio de inferencia** en FastAPI, desplegado en AWS Lambda. Implementa el modelo final (sección 6) y expone `POST /v1/predict`, que recibe el identificador del análisis y las claves de entre 1 y 5 fotos (el backend envía 3). Devuelve:
+3. **Servicio de inferencia** en FastAPI, desplegado en AWS Lambda. Implementa el modelo final (sección 5) y expone `POST /v1/predict`, que recibe el identificador del análisis y las claves de entre 1 y 5 fotos (el backend envía 3). Devuelve:
    - el BCS redondeado;
    - el valor calibrado continuo;
    - las fotos rechazadas con su motivo.
@@ -334,9 +321,9 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 
 - Guardar junto a cada análisis la calificación veterinaria cuando exista, para medir el MAE por vaca en operación y compararlo con el 0.196 de la validación cruzada.
 - Revisar periódicamente el error por nivel de BCS y la tasa de fotos rechazadas. Un aumento de cualquiera de los dos indica un cambio en las condiciones de captura o en el hato.
-- Reentrenar la regresión ridge cuando haya más vacas calificadas, sobre todo en los extremos. DINOv2 queda congelado, así que solo se recalculan las características y se ajustan la regresión y la calibración. Cada versión nueva se congela con sus huellas SHA-256 y se compara con el mismo protocolo de la sección 4.1 antes de sustituir a la versión 1.0.
+- Reentrenar la regresión ridge cuando haya más vacas calificadas, sobre todo en los extremos. DINOv2 queda congelado, así que solo se recalculan las características y se ajustan la regresión y la calibración. Cada versión nueva se congela con sus huellas SHA-256 y se compara con el mismo protocolo de la sección 3.1 antes de sustituir a la versión 1.0.
 
-# 9. Lecciones aprendidas
+# 8. Lecciones aprendidas
 
 Las lecciones vienen de *Review Process*, secciones 3 y 4, y de *Evaluate Results*, sección 3, "Hallazgos nuevos":
 
@@ -349,7 +336,7 @@ Las lecciones vienen de *Review Process*, secciones 3 y 4, y de *Evaluate Result
 7. **Los datasets públicos no se trasladan al rancho.** Una escala de calificación distinta y otros ángulos de cámara enseñan al modelo una escala que no es la del CAETEC.
 8. **Hay que fijar el protocolo de evaluación desde el inicio** y conservar los pesos, las configuraciones y las predicciones de cada modelo.
 
-# 10. Recomendaciones de trabajo futuro
+# 9. Recomendaciones de trabajo futuro
 
 1. **Prueba independiente.** Capturar y calificar un grupo nuevo de vacas que el modelo nunca haya visto, de preferencia en otra visita, para confirmar el MAE de 0.196 a 0.21 fuera de la validación cruzada.
 2. **Más vacas en los extremos.** Priorizar vacas con BCS de 2.50 o menos y de 3.50 o más, para reducir el error en esos niveles y la tendencia hacia el centro (pendiente de 0.59).

@@ -206,6 +206,10 @@ También estuve a cargo de revisar la documentación durante todo el proyecto. C
 
 Si empezara otra vez, haría varias cosas distintas, para empezar haría un plan que cubriera las seis fases desde la primera semana, aunque las últimas fueran aproximadas siento que da una big picture del proyecto importante para tomar en cuenta, también antes de la primera visita definiría el protocolo de captura o, por lo menos, lo ensayaría: aunque no tuviéramos las vacas de frente, un ensayo que simulara la captura nos habría preparado mejor, igualmente probaría un enfoque que nos sugirió Aurelio Guevara-Escobar, el socio formador: construir la aplicación desde el inicio y pedirle al personal del CAETEC que la descargara y la usara al calificar a las vacas, para entrenar el modelo con sus fotos y sus calificaciones. Con unas 5 capturas al día durante las 8 o 9 semanas que trabajamos, habríamos juntado entre 280 y 315 capturas. No sé si habría sido factible con el tiempo que teníamos, pero valdría la pena intentar este approach si alguien hace uno parecido.
 
+<img src="media/Experience Documentation/plan_trabajo_sebastian_1.png" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Sebastian Osorio como responsable">
+
+<img src="media/Experience Documentation/plan_trabajo_sebastian_2.png" alt="Plan de trabajo: tareas de Data Preparation, Modeling, Evaluation, Deployment y Aplicación con Sebastian Osorio como responsable">
+
 ## Ximena Pérez Escalante
 
 *\[Reflexión individual pendiente.\]*

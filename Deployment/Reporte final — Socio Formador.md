@@ -229,7 +229,17 @@ La tabla compara los recursos del *Inventario de recursos* de *Business Understa
 | Software | Python, Colab, Kaggle, PyTorch, TensorFlow/Keras, timm, scikit-learn, Ultralytics, Roboflow y Swift | Los mismos, más Kotlin para la aplicación de Android |
 | Infraestructura en la nube | No contemplada | Railway, en su capa gratuita, y AWS Lambda en AWS Academy Learner Lab, sin costo |
 
-> **Nota:** las horas de trabajo por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo.
+| Etapa | Horas planeadas | Horas invertidas |
+|----|--:|--:|
+| Business Understanding | 31.8 | 26.7 |
+| Data Understanding | 38.0 | 8.4 |
+| Data Preparation | 28.5 | 17.6 |
+| Modeling | 75.6 | 50.2 |
+| Evaluation | 7.4 | 6.7 |
+| Deployment | 8.9 | 7.8 |
+| Aplicación (backend, Android e iOS) | 107.4 | 102.9 |
+| Big Data (reto de datos del curso) | 31.7 | 13.2 |
+| **Total** | **329.3** | **233.3** |
 
 # 8. Cómo se va a usar
 
