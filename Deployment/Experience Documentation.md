@@ -226,6 +226,11 @@ Del trabajo en equipo aprendí que avanzar en paralelo rinde más cuando todos c
 
 Si empezara otra vez, fijaría desde la primera semana cómo íbamos a medir, por vaca y contra la constante 3.00, y llevaría a la primera visita una hoja para anotar el arete de cada vaca junto a sus fotos. Ahora parece obvio. En ese momento no lo era. Me llevo un modelo que funciona mejor de lo que esperaba al inicio y la costumbre de preguntar primero por los datos y por la forma de medir antes de pensar en la arquitectura.
 
+<img src="media/Experience Documentation/Act-Aron/Acts1" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
+<img src="media/Experience Documentation/Act-Aron/Act2" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
+<img src="media/Experience Documentation/Act-Aron/Acts3" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
+<img src="media/Experience Documentation/Act-Aron/Acts4" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Aron Cortez como responsable">
+
 ## Jose Eduardo Perez Abundiz
 
 Cuando empezó Vacones yo pensaba principalmente en hacer un modelo que pudiera estimar la condición corporal de una vaca a partir de fotografías. Conforme fuimos avanzando me di cuenta de que había mucho más detrás. Teníamos que entender el problema, conseguir datos que nos sirvieran y después pensar cómo llevar el modelo a una aplicación que alguien pudiera usar en el rancho.
