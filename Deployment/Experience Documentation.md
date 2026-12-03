@@ -176,7 +176,15 @@ Cada integrante describe las fases y tareas en las que participó, qué aprendi�
 
 ## Jacob Espejel Guiza
 
-*\[Reflexión individual pendiente.\]*
+Durante el proyecto Vacones aprendí que desarrollar una solución de inteligencia artificial implica mucho más que entrenar un modelo. También requiere entender el problema, trabajar con datos confiables y conectar los resultados con una aplicación que pueda utilizarse en un contexto real. Trabajar con la estimación del BCS de las vacas del CAETEC me permitió comprender cómo las decisiones de cada fase afectan al resto del sistema y por qué es necesario revisar lo que hacemos conforme encontramos nueva información.
+
+Mi participación en el desarrollo de Android y del backend me ayudó a ver el proyecto desde la perspectiva de quien utiliza la herramienta. No bastaba con obtener una predicción: también teníamos que permitir la captura de fotografías, comunicar la aplicación con los servicios y guardar los resultados para consultar el historial de cada vaca. Esto me enseñó la importancia de definir con claridad cómo se conectan los componentes y de probar el recorrido completo, porque una parte puede funcionar por separado y aun así presentar problemas al integrarse con las demás.
+
+Otro aprendizaje importante fue entender que un buen resultado depende tanto de los datos y de la evaluación como de la técnica elegida. Durante el proyecto probamos diferentes enfoques y vimos que una arquitectura más compleja no necesariamente ofrecía mejores predicciones. También comprendí por qué era indispensable separar las fotografías por vaca y comparar los modelos con una predicción constante. Estas decisiones permiten distinguir entre un resultado que parece bueno y uno que realmente aporta información útil para animales nuevos.
+
+El trabajo en equipo también me dejó aprendizajes sobre organización y comunicación. Los cambios en el modelo, los servicios o las aplicaciones podían afectar el trabajo de otros compañeros, por lo que era necesario compartir las decisiones y mantener la documentación actualizada. Si empezara nuevamente, propondría definir desde el inicio el flujo completo de la aplicación y realizar una integración básica desde las primeras semanas. Así podríamos identificar antes los problemas de conexión y dejar más tiempo para probar la herramienta en campo.
+
+Me quedo con la experiencia de haber contribuido a transformar un problema del sector ganadero en una herramienta funcional, pero también con una visión más crítica de lo que significa entregar software con inteligencia artificial. El proyecto logró resultados favorables dentro de la evaluación realizada, aunque todavía requiere más datos y pruebas para conocer su desempeño en otras condiciones. Como futuro ingeniero de software, esta experiencia me enseñó a prestar atención tanto al funcionamiento técnico como a la utilidad de lo que construimos y a reconocer los límites de los resultados que presentamos.
 
 ## Sebastian Osorio Arteaga
 
