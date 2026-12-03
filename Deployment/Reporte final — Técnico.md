@@ -295,7 +295,17 @@ Los costos se presentan por tipo de recurso. Los recursos planeados están en *B
 | Software y cómputo | Python, Google Colab y Kaggle, PyTorch, TensorFlow/Keras, timm, scikit-learn, Ultralytics y Roboflow para el modelado; Kotlin y Swift para las aplicaciones; Node.js, Express, PostgreSQL y FastAPI para el backend y el servicio de inferencia. |
 | Nube | Railway, en su capa gratuita (backend, PostgreSQL y bucket compatible con S3 para pesos y fotos), y el microservicio de inferencia en AWS Lambda, con su imagen en Amazon ECR, dentro de AWS Academy Learner Lab, sin gasto en dinero. |
 
-> **Nota:** las horas de trabajo planeadas y reales por fase se agregarán cuando esté actualizado el Plan de trabajo del equipo (enlazado en el [`README.md`](../README.md)).
+| Etapa | Horas planeadas | Horas invertidas |
+|----|--:|--:|
+| Business Understanding | 31.8 | 26.7 |
+| Data Understanding | 38.0 | 8.4 |
+| Data Preparation | 28.5 | 17.6 |
+| Modeling | 75.6 | 50.2 |
+| Evaluation | 7.4 | 6.7 |
+| Deployment | 8.9 | 7.8 |
+| Aplicación (backend, Android e iOS) | 107.4 | 102.9 |
+| Big Data (reto de datos del curso) | 31.7 | 13.2 |
+| **Total** | **329.3** | **233.3** |
 
 # 8. Plan de implementación
 
