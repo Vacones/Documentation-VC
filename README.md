@@ -54,12 +54,12 @@ Si los resultados cumplen los objetivos de negocio: la comparación de todos los
 
 ## 6. [Deployment](Deployment/)
 
-Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación, lo que se va a entregar, cómo se desplegó, cómo se va a monitorear y mantener, el reporte final del proyecto, en dos versiones según su audiencia, y lo que el equipo aprendió de la experiencia.
+Cómo se pone en uso el modelo: el plan para llevarlo a la aplicación, lo que se va a entregar, cómo se desplegó, cómo se va a monitorear y mantener, el reporte final del proyecto, en dos versiones según su audiencia, la presentación final, y lo que el equipo aprendió de la experiencia.
 
 1. [Deployment Plan](Deployment/Deployment%20Plan.md)
 2. [Deployment documentation](Deployment/Deployment%20documentation.md)
 3. [Monitoring and maintenance plan](Deployment/Monitoring%20and%20maintenance%20plan.md)
-4. Reporte final: [para el socio formador](Deployment/Reporte%20final%20%E2%80%94%20Socio%20Formador.md) · [técnico, para los profesores](Deployment/Reporte%20final%20%E2%80%94%20T%C3%A9cnico.md)
+4. Reporte final: [para el socio formador](Deployment/Reporte%20final%20%E2%80%94%20Socio%20Formador.md) · [técnico, para los profesores](Deployment/Reporte%20final%20%E2%80%94%20T%C3%A9cnico.md) · [presentación final (PDF)](Deployment/Final%20Presentation%20-%20Vacones%20AI.pdf)
 5. [Experience Documentation](Deployment/Experience%20Documentation.md)
 
 ## Otros
