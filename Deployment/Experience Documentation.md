@@ -224,7 +224,25 @@ Si empezara otra vez, fijaría desde la primera semana cómo íbamos a medir, po
 
 ## Jose Eduardo Perez Abundiz
 
-*\[Reflexión individual pendiente.\]*
+Cuando empezó Vacones yo pensaba principalmente en hacer un modelo que pudiera estimar la condición corporal de una vaca a partir de fotografías. Conforme fuimos avanzando me di cuenta de que había mucho más detrás. Teníamos que entender el problema, conseguir datos que nos sirvieran y después pensar cómo llevar el modelo a una aplicación que alguien pudiera usar en el rancho.
+
+Una de las cosas que más recuerdo son las visitas al CAETEC. La verdad estar dentro de los corrales y tan cerca de las vacas sí me hizo sentir incómodo. No estaba acostumbrado a ese ambiente y tenía que estar pendiente de cómo se movían los animales. Aun así sabía que necesitábamos las fotos para avanzar, así que seguí apoyando en la recolección junto con mi equipo. Para mí fue una experiencia que requirió valentía y me ayudó a salir de mi zona de confort.
+
+Cuando nos pusimos a revisar las fotografías nos dimos cuenta de que no era tan sencillo como tomarlas y meterlas al modelo. Encontramos duplicados y dudas sobre qué imágenes correspondían a cada vaca o calificación. También apoyé etiquetando imágenes en Roboflow para colocar las cajas en las regiones de interés y a volver a procesar las fotografías. En un momento pensamos que ya teníamos listo el dataset, pero al revisarlo otra vez vimos que todavía había cosas por resolver. Ahí entendí que vale la pena regresar a los datos y revisarlos bien antes de seguir avanzando.
+
+Trabajé en el modelo sin cajas con ResNet-18, desde la selección de la técnica hasta el entrenamiento y la evaluación. En validación obtuvimos un error medio de 0.150 por vaca, pero cuando lo probamos con otras vacas subió a 0.450. Al principio el resultado de validación se veía muy bien, pero la prueba nos mostró que el modelo todavía tenía dificultades. Eso me ayudó a entender que no basta con quedarse con el número que se ve mejor y que hay que revisar cómo responde el modelo con datos que no ha visto.
+
+Aunque al final el equipo seleccionó otro modelo, trabajar con ResNet-18 me dejó mucho aprendizaje y nos sirvió como punto de comparación. Después entendí mejor por qué era importante separar las fotos por vaca y comparar todos los modelos bajo las mismas condiciones. También aprendí a usar una predicción constante como referencia para saber si el modelo realmente estaba aportando algo.
+
+Antes de este proyecto yo no conocía CRISP-DM. Usar esta metodología me ayudó a entender cómo se relacionan las fases de un proyecto de datos y cómo podemos generar nuevo conocimiento a partir de los resultados y las dificultades. El plan de trabajo también nos ayudó a organizarnos, saber qué le tocaba a cada quien y dar seguimiento a lo que íbamos haciendo.
+
+Las revisiones con nuestro socio formador, Aurelio, también nos ayudaron bastante. Él nos mencionaba cosas que nosotros no habíamos visto o que necesitábamos revisar mejor. Gracias a su retroalimentación pudimos ajustar partes del proyecto y entender mejor qué necesitaba la solución. Me di cuenta de que escuchar a alguien que conoce el problema desde otra perspectiva puede ayudarte a ver detalles que como equipo se te pasan.
+
+En la aplicación iOS trabajé en funciones relacionadas con el inicio y cierre de sesión, el perfil y el registro y edición de vacas. También participé en los cambios del backend para registrar el peso y consultar la edad y los días de lactancia. Esa parte me permitió ver cómo todo el trabajo con los datos y el modelo se iba conectando con una aplicación. Además entendí que hasta un cambio como agregar el peso necesita revisarse con cuidado para que los demás datos y funciones sigan trabajando bien.
+
+Si volviera a empezar el proyecto, me gustaría que desde el principio definiéramos mejor cómo tomar las fotos, cómo registrar las calificaciones y cómo evaluar todos los modelos. También creo que hubiera sido buena idea hacer una aplicación sencilla para recolectar las fotos y dársela a los colaboradores del CAETEC desde las primeras semanas. Quizás así ellos nos habrían podido ayudar a reunir más imágenes y calificaciones durante el proyecto, lo que nos habría dado más datos para entrenar y evaluar el modelo.
+
+Me quedo con la satisfacción de haber formado parte de Vacones y de haber visto cómo una idea fue tomando forma hasta convertirse en una herramienta. Aprendí sobre inteligencia artificial y desarrollo de software. También aprendí a enfrentar algo que me daba incomodidad, a trabajar con mi equipo y a escuchar la retroalimentación para ir mejorando lo que hacíamos.
 
 # Referencias
 
