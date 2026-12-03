@@ -176,7 +176,15 @@ Cada integrante describe las fases y tareas en las que participó, qué aprendi�
 
 ## Jacob Espejel Guiza
 
-*\[Reflexión individual pendiente.\]*
+Durante el proyecto Vacones aprendí que desarrollar una solución de inteligencia artificial implica mucho más que entrenar un modelo. También requiere entender el problema, trabajar con datos confiables y conectar los resultados con una aplicación que pueda utilizarse en un contexto real. Trabajar con la estimación del BCS de las vacas del CAETEC me permitió comprender cómo las decisiones de cada fase afectan al resto del sistema y por qué es necesario revisar lo que hacemos conforme encontramos nueva información.
+
+Mi participación en el desarrollo de Android y del backend me ayudó a ver el proyecto desde la perspectiva de quien utiliza la herramienta. No bastaba con obtener una predicción: también teníamos que permitir la captura de fotografías, comunicar la aplicación con los servicios y guardar los resultados para consultar el historial de cada vaca. Esto me enseñó la importancia de definir con claridad cómo se conectan los componentes y de probar el recorrido completo, porque una parte puede funcionar por separado y aun así presentar problemas al integrarse con las demás.
+
+Otro aprendizaje importante fue entender que un buen resultado depende tanto de los datos y de la evaluación como de la técnica elegida. Durante el proyecto probamos diferentes enfoques y vimos que una arquitectura más compleja no necesariamente ofrecía mejores predicciones. También comprendí por qué era indispensable separar las fotografías por vaca y comparar los modelos con una predicción constante. Estas decisiones permiten distinguir entre un resultado que parece bueno y uno que realmente aporta información útil para animales nuevos.
+
+El trabajo en equipo también me dejó aprendizajes sobre organización y comunicación. Los cambios en el modelo, los servicios o las aplicaciones podían afectar el trabajo de otros compañeros, por lo que era necesario compartir las decisiones y mantener la documentación actualizada. Si empezara nuevamente, propondría definir desde el inicio el flujo completo de la aplicación y realizar una integración básica desde las primeras semanas. Así podríamos identificar antes los problemas de conexión y dejar más tiempo para probar la herramienta en campo.
+
+Me quedo con la experiencia de haber contribuido a transformar un problema del sector ganadero en una herramienta funcional, pero también con una visión más crítica de lo que significa entregar software con inteligencia artificial. El proyecto logró resultados favorables dentro de la evaluación realizada, aunque todavía requiere más datos y pruebas para conocer su desempeño en otras condiciones. Como futuro ingeniero de software, esta experiencia me enseñó a prestar atención tanto al funcionamiento técnico como a la utilidad de lo que construimos y a reconocer los límites de los resultados que presentamos.
 
 ## Sebastian Osorio Arteaga
 
@@ -197,6 +205,10 @@ El 28 de noviembre volví al CAETEC a probar la aplicación con vacas del rancho
 También estuve a cargo de revisar la documentación durante todo el proyecto. Cada vez que terminábamos una fase, revisaba sus documentos. Muchas veces, en la fase actual cambiábamos el enfoque o tomábamos una decisión que había que mencionar en los documentos anteriores. Entonces actualizaba tanto los documentos de la fase actual como los de las fases anteriores, para que fueran consistentes entre sí y tuvieran la información nueva.
 
 Si empezara otra vez, haría varias cosas distintas, para empezar haría un plan que cubriera las seis fases desde la primera semana, aunque las últimas fueran aproximadas siento que da una big picture del proyecto importante para tomar en cuenta, también antes de la primera visita definiría el protocolo de captura o, por lo menos, lo ensayaría: aunque no tuviéramos las vacas de frente, un ensayo que simulara la captura nos habría preparado mejor, igualmente probaría un enfoque que nos sugirió Aurelio Guevara-Escobar, el socio formador: construir la aplicación desde el inicio y pedirle al personal del CAETEC que la descargara y la usara al calificar a las vacas, para entrenar el modelo con sus fotos y sus calificaciones. Con unas 5 capturas al día durante las 8 o 9 semanas que trabajamos, habríamos juntado entre 280 y 315 capturas. No sé si habría sido factible con el tiempo que teníamos, pero valdría la pena intentar este approach si alguien hace uno parecido.
+
+<img src="media/Experience Documentation/plan_trabajo_sebastian_1.png" alt="Plan de trabajo: tareas de Business Understanding, Data Understanding y Big Data con Sebastian Osorio como responsable">
+
+<img src="media/Experience Documentation/plan_trabajo_sebastian_2.png" alt="Plan de trabajo: tareas de Data Preparation, Modeling, Evaluation, Deployment y Aplicación con Sebastian Osorio como responsable">
 
 ## Ximena Pérez Escalante
 
@@ -232,21 +244,37 @@ Lo que haría diferente sería tener roles desde el inicio, ya que en este proye
 
 ## Aron Cortez Villafuerte
 
-Mi trabajo empezó en los datos. Después de la primera visita al CAETEC pensé que no íbamos a volver, así que pasé varios días buscando datasets públicos de BCS, descargándolos y revisando si servían. Ninguno sirvió para entrenar. Hoy sé que antes de descargar 140 GB hay que leer cómo calificaron los veterinarios y desde qué ángulo tomaron las fotos. Me habría ahorrado mucho tiempo.
+Cuando empezamos creía que lo difícil iba a ser el modelo. Terminé el proyecto pensando lo contrario. Después de la primera visita al CAETEC estaba convencido de que no íbamos a volver, así que mientras escribía los primeros reportes de Data Understanding pasé días descargando datasets públicos de BCS, más de 140 GB, con la idea de que ahí estaba la solución a tener pocas vacas. Al final ninguno sirvió, cada uno calificaba con otra escala, tomaba las fotos desde otro ángulo o ni siquiera era ganado lechero. Muchos papers los usaban para problemas similares pero no iguales.
 
-En Data Preparation escribí Select Data, y ahí entendí cuánto pesa una sola decisión sobre las etiquetas. Siete vacas tenían dos calificaciones, dos vacas compartían fotos y otra aparecía con dos aretes. Cada caso parecía pequeño, pero cada uno cambiaba los conteos de todos los documentos que venían después.
+Algo parecido me pasó con las etiquetas cuando escribí Select Data. Decidir qué fotos entraban y cuáles no parecía una tarea de una tarde, pero había vacas con dos calificaciones, vacas que compartían fotos y una que aparecía con dos aretes. Cada caso era pequeño y cada uno movía los conteos de todos los documentos que venían después. Ahí empecé a entender que en un proyecto con 66 vacas una sola decisión sobre los datos pesa más que cualquier capa de la red.
 
-De igual manera en Data Preparation se seleccionaron las imágenes que funcionaban para el modelo, se excluyeron del conjunto de datos y se documento todo en el reporte con los criterios de aceptación para las fotos
+El modelado lo confirmó. Trabajé el modelo ordinal con EfficientNet-B0 y después el modelo final con DINOv2, entrené en mi computadora el detector de la grupa porque no teníamos los pesos del primero, y pasé semanas probando redes cada vez más grandes. Ganó una regresión lineal sobre características congeladas. Me costó aceptarlo, pero con tan pocas vacas no había datos para algo más complicado.
 
-En Modeling trabajé el modelo ordinal con EfficientNet-B0 y CORAL, y después el modelo final con DINOv2 y regresión ridge. Entrené en mi computadora el detector de la grupa y volví a entrenar los modelos del equipo con los mismos grupos de vacas para poder compararlos. Lo que más me sorprendió fue que ganara el modelo más simple. Pasé semanas probando redes más grandes y al final una regresión lineal sobre características congeladas les ganó a todas. Con 66 vacas no había datos para algo más complicado.
+Del trabajo en equipo aprendí que avanzar en paralelo rinde más cuando todos comparten desde el inicio la misma forma de medir. Probar varias ideas al mismo tiempo nos dejó explorar mucho en pocas semanas, pero solo pudimos elegir con confianza cuando comparamos todos los modelos con el mismo protocolo. También aprendí que explicar un resultado es parte del trabajo. Un documento técnico tiene que entenderse sin conocer todo lo que hay detrás, y escribir así me obligó a entender mejor mi propio método. Y entendí que entregar un sistema como este no termina en el modelo. Cuidar la privacidad de los datos, mantener limpio el repositorio y pensar en cómo alguien entra a la aplicación por primera vez también son parte de que la herramienta se pueda usar.
 
-También me tocó la parte que casi no se ve: limpiar el repositorio cuando encontramos un archivo con aretes reales, revisar la seguridad de las fotos y agregar a la aplicación de Android el flujo de primeros pasos.
-
-Si empezara otra vez, haría dos cosas distintas. Fijaría desde la primera semana cómo íbamos a evaluar, por vaca y contra la constante 3.00, porque hacer la comparación al final nos costó casi un día entero de entrenamiento. Y llevaría a la primera visita una hoja para anotar el arete de cada vaca junto a sus fotos. Ahora parece obvio. En ese momento no lo era. Me quedo con un modelo que funciona mejor de lo que esperaba al inicio, y con la idea de que en un proyecto así los datos importan más que la arquitectura.
+Si empezara otra vez, fijaría desde la primera semana cómo íbamos a medir, por vaca y contra la constante 3.00, y llevaría a la primera visita una hoja para anotar el arete de cada vaca junto a sus fotos. Ahora parece obvio. En ese momento no lo era. Me llevo un modelo que funciona mejor de lo que esperaba al inicio y la costumbre de preguntar primero por los datos y por la forma de medir antes de pensar en la arquitectura.
 
 ## Jose Eduardo Perez Abundiz
 
-*\[Reflexión individual pendiente.\]*
+Cuando empezó Vacones yo pensaba principalmente en hacer un modelo que pudiera estimar la condición corporal de una vaca a partir de fotografías. Conforme fuimos avanzando me di cuenta de que había mucho más detrás. Teníamos que entender el problema, conseguir datos que nos sirvieran y después pensar cómo llevar el modelo a una aplicación que alguien pudiera usar en el rancho.
+
+Una de las cosas que más recuerdo son las visitas al CAETEC. La verdad estar dentro de los corrales y tan cerca de las vacas sí me hizo sentir incómodo. No estaba acostumbrado a ese ambiente y tenía que estar pendiente de cómo se movían los animales. Aun así sabía que necesitábamos las fotos para avanzar, así que seguí apoyando en la recolección junto con mi equipo. Para mí fue una experiencia que requirió valentía y me ayudó a salir de mi zona de confort.
+
+Cuando nos pusimos a revisar las fotografías nos dimos cuenta de que no era tan sencillo como tomarlas y meterlas al modelo. Encontramos duplicados y dudas sobre qué imágenes correspondían a cada vaca o calificación. También apoyé etiquetando imágenes en Roboflow para colocar las cajas en las regiones de interés y a volver a procesar las fotografías. En un momento pensamos que ya teníamos listo el dataset, pero al revisarlo otra vez vimos que todavía había cosas por resolver. Ahí entendí que vale la pena regresar a los datos y revisarlos bien antes de seguir avanzando.
+
+Trabajé en el modelo sin cajas con ResNet-18, desde la selección de la técnica hasta el entrenamiento y la evaluación. En validación obtuvimos un error medio de 0.150 por vaca, pero cuando lo probamos con otras vacas subió a 0.450. Al principio el resultado de validación se veía muy bien, pero la prueba nos mostró que el modelo todavía tenía dificultades. Eso me ayudó a entender que no basta con quedarse con el número que se ve mejor y que hay que revisar cómo responde el modelo con datos que no ha visto.
+
+Aunque al final el equipo seleccionó otro modelo, trabajar con ResNet-18 me dejó mucho aprendizaje y nos sirvió como punto de comparación. Después entendí mejor por qué era importante separar las fotos por vaca y comparar todos los modelos bajo las mismas condiciones. También aprendí a usar una predicción constante como referencia para saber si el modelo realmente estaba aportando algo.
+
+Antes de este proyecto yo no conocía CRISP-DM. Usar esta metodología me ayudó a entender cómo se relacionan las fases de un proyecto de datos y cómo podemos generar nuevo conocimiento a partir de los resultados y las dificultades. El plan de trabajo también nos ayudó a organizarnos, saber qué le tocaba a cada quien y dar seguimiento a lo que íbamos haciendo.
+
+Las revisiones con nuestro socio formador, Aurelio, también nos ayudaron bastante. Él nos mencionaba cosas que nosotros no habíamos visto o que necesitábamos revisar mejor. Gracias a su retroalimentación pudimos ajustar partes del proyecto y entender mejor qué necesitaba la solución. Me di cuenta de que escuchar a alguien que conoce el problema desde otra perspectiva puede ayudarte a ver detalles que como equipo se te pasan.
+
+En la aplicación iOS trabajé en funciones relacionadas con el inicio y cierre de sesión, el perfil y el registro y edición de vacas. También participé en los cambios del backend para registrar el peso y consultar la edad y los días de lactancia. Esa parte me permitió ver cómo todo el trabajo con los datos y el modelo se iba conectando con una aplicación. Además entendí que hasta un cambio como agregar el peso necesita revisarse con cuidado para que los demás datos y funciones sigan trabajando bien.
+
+Si volviera a empezar el proyecto, me gustaría que desde el principio definiéramos mejor cómo tomar las fotos, cómo registrar las calificaciones y cómo evaluar todos los modelos. También creo que hubiera sido buena idea hacer una aplicación sencilla para recolectar las fotos y dársela a los colaboradores del CAETEC desde las primeras semanas. Quizás así ellos nos habrían podido ayudar a reunir más imágenes y calificaciones durante el proyecto, lo que nos habría dado más datos para entrenar y evaluar el modelo.
+
+Me quedo con la satisfacción de haber formado parte de Vacones y de haber visto cómo una idea fue tomando forma hasta convertirse en una herramienta. Aprendí sobre inteligencia artificial y desarrollo de software. También aprendí a enfrentar algo que me daba incomodidad, a trabajar con mi equipo y a escuchar la retroalimentación para ir mejorando lo que hacíamos.
 
 # Referencias
 

@@ -2,6 +2,8 @@
 
 Documentación del proyecto de estimación del Body Condition Score (BCS) de vacas Holstein del CAETEC a partir de fotografías, organizada por las fases de la metodología CRISP-DM. Cada fase tiene su carpeta y cada documento es un archivo Markdown.
 
+**Página del proyecto:** https://vacones.github.io/Documentation-VC/ (qué hace la aplicación, cómo se midió, descarga del APK de Android y aviso de privacidad)
+
 ## 1. [Business Understanding](Business%20Understanding/)
 
 Qué problema se quiere resolver y por qué: el contexto del CAETEC, los objetivos de negocio y de minería de datos, los criterios de éxito acordados con el socio formador, los recursos, riesgos y el plan del proyecto.
